@@ -330,19 +330,22 @@ button {
 .hero h1 {
   margin-block-start: 16px;
   font-size: clamp(2.875rem, 5vw, 4.75rem);
-  letter-spacing: -0.048em;
   word-spacing: 0.025em;
 }
 
-.hero h1 em {
+.hero-title-lead {
+  display: block;
+  font-size: 0.75em;
+  letter-spacing: -0.048em;
+}
+
+.hero-highlight {
   display: block;
   margin-block-start: 0.02em;
-  color: var(--accent);
-  font-family: var(--serif);
-  font-size: 1.14em;
+  color: var(--sage-ink);
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.99;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 

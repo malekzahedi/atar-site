@@ -1059,7 +1059,10 @@ button {
   font-size: 1.0625rem;
 }
 
-.pilot .button {
+.pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-block-start: 24px;
 }
 

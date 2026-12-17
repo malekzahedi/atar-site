@@ -1095,87 +1095,34 @@ button {
   border-radius: 8px;
 }
 
-.product-visual figcaption,
-.platform-admin-visual figcaption {
+.product-visual figcaption {
   color: #605347;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
-.inspection-outcomes,
-.platform-related {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: clamp(16px, 4vw, 56px);
+.platform-roadmap {
   margin-block-start: clamp(32px, 5vw, 64px);
   padding-block-start: clamp(18px, 3vw, 31px);
   border-block-start: 1px solid var(--line);
 }
 
-.inspection-outcomes h3,
-.platform-related h3 {
-  font: 400 clamp(1.8rem, 3vw, 2.5rem) / 1.05 var(--serif);
+.platform-roadmap h3 {
+  font: 400 clamp(1.65rem, 2.4vw, 2rem) / 1.05 var(--serif);
   letter-spacing: -0.02em;
 }
 
-.inspection-outcomes p,
-.platform-related p {
-  max-width: 43ch;
-  margin-block-start: 9px;
-  color: var(--muted);
+.platform-roadmap dl {
+  margin: 12px 0 0;
 }
 
-.inspection-outcome-list,
-.platform-roadmap dl,
-.inspection-outcome-list dd,
-.platform-roadmap dd {
-  margin: 0;
-}
-
-.inspection-outcome-list > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: 3px 14px;
-  padding-block: 9px;
-  border-block-end: 1px solid var(--line);
-}
-
-.inspection-outcome-list > div:first-child {
-  padding-block-start: 0;
-}
-
-.inspection-outcome-list dt,
 .platform-roadmap dt {
   font-weight: 650;
 }
 
-.inspection-outcome-list dd,
 .platform-roadmap dd {
+  margin: 0;
   color: var(--muted);
-}
-
-.platform-admin-visual {
-  max-width: 385px;
-  margin-block-start: 12px;
-}
-
-.platform-admin-visual img {
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-}
-
-.platform-admin-visual figcaption {
-  margin-block-start: 5px;
-}
-
-.platform-roadmap dl {
-  margin-block-start: 12px;
-}
-
-.platform-roadmap h3 {
-  font-size: clamp(1.65rem, 2.4vw, 2rem);
 }
 
 .platform-roadmap dd + dt {
@@ -1835,8 +1782,6 @@ button {
 
   .hero,
   .product-panel,
-  .inspection-outcomes,
-  .platform-related,
   .team-layout,
   .pilot-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2021,10 +1966,6 @@ button {
 }
 
 @media (max-width: 540px) {
-  .inspection-outcome-list > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .footer-layout {
     grid-template-columns: 1fr;
   }

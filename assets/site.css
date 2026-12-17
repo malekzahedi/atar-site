@@ -1557,16 +1557,23 @@ button {
   border-block-end: 1px solid var(--line);
 }
 
-.founder-initials {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  place-items: center;
+.founder-avatar {
+  inline-size: 56px;
+  aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--sage);
-  color: var(--sage-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
+}
+
+.founder-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.founder-avatar--close-crop img {
+  transform: scale(1.6);
+  transform-origin: 50% 40%;
 }
 
 .founder h3,

@@ -987,18 +987,18 @@ button {
 }
 
 .platform {
+  padding-block-start: clamp(52px, 6vw, 92px);
   background: var(--paper);
 }
 
 .product-showcase {
-  margin-block-start: clamp(26px, 4.3vw, 49px);
+  margin-block-start: clamp(22px, 3.8vw, 40px);
 }
 
 .product-tabs {
   display: grid;
-  width: fit-content;
-  max-width: 100%;
-  grid-template-columns: repeat(3, minmax(0, auto));
+  width: min(100%, 620px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   margin-block-end: 14px;
   padding: 4px;
@@ -1011,7 +1011,7 @@ button {
   display: grid;
   min-height: 44px;
   place-items: center;
-  padding: 8px 18px;
+  padding: 8px 9px;
   border: 1px solid transparent;
   border-radius: 6px;
   color: var(--muted);
@@ -1043,7 +1043,7 @@ button {
 .product-panel {
   display: grid;
   min-height: 367px;
-  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1054,58 +1054,131 @@ button {
   margin-block-start: 16px;
 }
 
-.product-panel[role="tabpanel"]:not([hidden]) {
-  animation: arrive 280ms ease-out both;
-}
-
 .product-copy {
   align-self: center;
-  padding: clamp(27px, 4.2vw, 58px);
+  padding: clamp(20px, 3.2vw, 42px);
 }
 
 .product-copy h3 {
-  margin-block-start: 12px;
-  font-size: clamp(1.8rem, 3.3vw, 2.875rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
   letter-spacing: -0.04em;
 }
 
-.product-copy > p:not(.eyebrow) {
+.product-copy p {
   max-width: 37ch;
-  margin-block-start: 15px;
+  margin-block-start: 10px;
   color: var(--muted);
-  font-size: 1.0625rem;
 }
 
 .product-visual {
   display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 14px;
-  padding: clamp(23px, 3.7vw, 48px);
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: clamp(12px, 2.5vw, 32px);
   background: #eae2d7;
 }
 
-.product-frame {
+.product-visual picture {
   display: grid;
-  aspect-ratio: 16 / 9;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
+  width: 100%;
+  min-width: 0;
+  justify-items: center;
 }
 
 .product-visual img {
   width: auto;
   height: auto;
-  max-height: 100%;
+  max-height: 550px;
   border: 1px solid #d5cbbd;
-  border-radius: 9px;
-  background: #fff;
-  box-shadow: 0 13px 30px -19px #3b2e2090;
+  border-radius: 8px;
 }
 
-.product-visual figcaption {
+.product-visual figcaption,
+.platform-admin-visual figcaption {
   color: #605347;
   font-size: 0.8125rem;
   line-height: 1.4;
+}
+
+.inspection-outcomes,
+.platform-related {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(16px, 4vw, 56px);
+  margin-block-start: clamp(32px, 5vw, 64px);
+  padding-block-start: clamp(18px, 3vw, 31px);
+  border-block-start: 1px solid var(--line);
+}
+
+.inspection-outcomes h3,
+.platform-related h3 {
+  font: 400 clamp(1.8rem, 3vw, 2.5rem) / 1.05 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.inspection-outcomes p,
+.platform-related p {
+  max-width: 43ch;
+  margin-block-start: 9px;
+  color: var(--muted);
+}
+
+.inspection-outcome-list,
+.platform-roadmap dl,
+.inspection-outcome-list dd,
+.platform-roadmap dd {
+  margin: 0;
+}
+
+.inspection-outcome-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 3px 14px;
+  padding-block: 9px;
+  border-block-end: 1px solid var(--line);
+}
+
+.inspection-outcome-list > div:first-child {
+  padding-block-start: 0;
+}
+
+.inspection-outcome-list dt,
+.platform-roadmap dt {
+  font-weight: 650;
+}
+
+.inspection-outcome-list dd,
+.platform-roadmap dd {
+  color: var(--muted);
+}
+
+.platform-admin-visual {
+  max-width: 385px;
+  margin-block-start: 12px;
+}
+
+.platform-admin-visual img {
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.platform-admin-visual figcaption {
+  margin-block-start: 5px;
+}
+
+.platform-roadmap dl {
+  margin-block-start: 12px;
+}
+
+.platform-roadmap h3 {
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
+}
+
+.platform-roadmap dd + dt {
+  margin-block-start: 13px;
 }
 
 .team {
@@ -1456,6 +1529,8 @@ button {
 
   .hero,
   .product-panel,
+  .inspection-outcomes,
+  .platform-related,
   .team-layout,
   .pilot-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1563,12 +1638,22 @@ button {
     min-height: 0;
   }
 
-  .product-tab {
-    padding-inline: 11px;
+  .platform .section-heading h2 {
+    font-size: clamp(1.95rem, 8.7vw, 2.4rem);
   }
 
-  .product-visual {
-    padding: 20px;
+  .platform .section-heading > p:not(.eyebrow) {
+    margin-block-start: 12px;
+    font-size: 1rem;
+  }
+
+  .product-tab {
+    padding-inline: 3px;
+    font-size: 0.8125rem;
+  }
+
+  .product-visual img {
+    max-height: none;
   }
 
   .parcel-interest {
@@ -1586,6 +1671,10 @@ button {
 }
 
 @media (max-width: 540px) {
+  .inspection-outcome-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .footer-layout {
     grid-template-columns: 1fr;
   }
@@ -1608,8 +1697,15 @@ button {
     font-size: clamp(2.25rem, 11vw, 2.5rem);
   }
 
+  .product-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 3px;
+    padding: 3px;
+  }
+
   .product-tab {
-    padding-inline: 7px;
+    padding-inline: 2px;
+    font-size: 0.75rem;
   }
 }
 

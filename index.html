@@ -312,65 +312,145 @@
     <section class="platform" id="platform" aria-labelledby="platform-title">
       <div class="shell">
         <div class="section-heading">
-          <p class="eyebrow">The platform</p>
-          <h2 id="platform-title">Tools for each step of the return.</h2>
-          <p>Atar’s platform includes an operator app for parcel-shop staff, an admin panel for Atar operations, and a self-service station for eligible pilot returns.</p>
+          <p class="eyebrow">Operator-assisted inspection</p>
+          <h2 id="platform-title">From garment handover to documented inspection.</h2>
+          <p>Follow one demo return as a trained parcel-shop operator checks the garment and records its condition.</p>
         </div>
 
-        <div class="product-showcase" data-product-tabs>
-          <div class="product-tabs" data-tablist aria-label="Atar products">
-            <a class="product-tab" id="tab-operator" href="#operator" data-tab>Operator app</a>
-            <a class="product-tab" id="tab-admin" href="#admin" data-tab>Admin panel</a>
-            <a class="product-tab" id="tab-station" href="#self-service" data-tab>Self-service station</a>
+        <div class="product-showcase" id="operator" data-product-tabs>
+          <div class="product-tabs" data-tablist aria-label="Operator inspection steps">
+            <a class="product-tab" id="tab-operator-scan" href="#operator-scan" data-tab>Scan QR</a>
+            <a class="product-tab" id="tab-operator-verify" href="#operator-verify" data-tab>Verify item</a>
+            <a class="product-tab" id="tab-operator-guide" href="#operator-guide" data-tab>Inspect</a>
+            <a class="product-tab" id="tab-operator-evidence" href="#operator-evidence" data-tab>Log evidence</a>
+            <a class="product-tab" id="tab-operator-sort" href="#operator-sort" data-tab>Grade &amp; sort</a>
           </div>
 
-          <article class="product-panel" id="operator" aria-labelledby="operator-title" data-product-panel>
-            <div class="product-copy">
-              <p class="eyebrow">For parcel-shop staff</p>
-              <h3 id="operator-title">Guided checks at the counter.</h3>
-              <p>Scan the return QR, record handover, and follow the retailer’s inspection guide. The app records the outcome for each garment and shows staff where to sort it.</p>
-            </div>
+          <article class="product-panel" id="operator-scan" aria-labelledby="operator-scan-title" data-product-panel>
             <figure class="product-visual">
-              <div class="product-frame">
-                <img src="assets/product-operator.webp"
-                     width="768" height="318" loading="lazy"
-                     alt="Operator app asking staff to confirm that the garment matches the return.">
-              </div>
-              <figcaption>Operator app · Demo view</figcaption>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/operator-scan-mobile.webp" width="396" height="349">
+                <img src="assets/operator-scan.webp" width="740" height="369" loading="lazy"
+                     alt="Operator app camera view scanning the demo return QR code.">
+              </picture>
+              <figcaption>Operator app screenshot · Simulated QR scan</figcaption>
             </figure>
+            <div class="product-copy">
+              <h3 id="operator-scan-title">Scan the return QR</h3>
+              <p>The operator opens the retailer’s return and confirms the garment handover at the parcel shop.</p>
+            </div>
           </article>
 
-          <article class="product-panel" id="admin" aria-labelledby="admin-title" data-product-panel>
-            <div class="product-copy">
-              <p class="eyebrow">For Atar operations</p>
-              <h3 id="admin-title">See returns across locations.</h3>
-              <p>Atar’s operations team uses the admin panel to manage drop-off points and inspection guides, follow the status of each return, and review item outcomes.</p>
-            </div>
+          <article class="product-panel" id="operator-verify" aria-labelledby="operator-verify-title" data-product-panel>
             <figure class="product-visual">
-              <div class="product-frame">
-                <img src="assets/product-admin.webp"
-                     width="1048" height="597" loading="lazy"
-                     alt="Admin panel showing the returns registry and item inspection outcomes.">
-              </div>
-              <figcaption>Admin panel · Demo view</figcaption>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/operator-verify-mobile.webp" width="396" height="283">
+                <img src="assets/operator-verify.webp" width="920" height="537" loading="lazy"
+                     alt="Operator app identity check for the demo sweater, with its SKU, size, colour, and a Report mismatch action.">
+              </picture>
+              <figcaption>Operator app screenshot · Demo data</figcaption>
             </figure>
+            <div class="product-copy">
+              <h3 id="operator-verify-title">Verify the garment</h3>
+              <p>Compare the garment with the expected SKU, size, and product details. Flag a mismatch for review.</p>
+            </div>
           </article>
 
-          <article class="product-panel" id="self-service" aria-labelledby="station-title" data-product-panel>
-            <div class="product-copy">
-              <p class="eyebrow">For shoppers in the pilot</p>
-              <h3 id="station-title">A guided self-service drop-off.</h3>
-              <p>At an enrolled station, shoppers scan their return QR and take guided photos for live review. They receive an item receipt after placing the garment in its assigned cubby.</p>
-            </div>
+          <article class="product-panel" id="operator-guide" aria-labelledby="operator-guide-title" data-product-panel>
             <figure class="product-visual">
-              <div class="product-frame">
-                <img src="assets/product-station.webp"
-                     width="1100" height="490" loading="lazy"
-                     alt="Self-service station prompting the shopper to scan their return QR.">
-              </div>
-              <figcaption>Self-service station · Demo view</figcaption>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/operator-guide-mobile.webp" width="396" height="721">
+                <img src="assets/operator-guide.webp" width="652" height="722" loading="lazy"
+                     alt="Knitwear inspection guide asking the operator to examine both sides for stains, damage, and changes in shape.">
+              </picture>
+              <figcaption>Operator app screenshot · Demo data</figcaption>
             </figure>
+            <div class="product-copy">
+              <h3 id="operator-guide-title">Follow the inspection guide</h3>
+              <p>The app prompts the operator through the checks agreed for the garment or category. This knitwear guide starts with overall condition.</p>
+            </div>
           </article>
+
+          <article class="product-panel" id="operator-evidence" aria-labelledby="operator-evidence-title" data-product-panel>
+            <figure class="product-visual">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/operator-evidence-mobile.webp" width="396" height="721">
+                <img src="assets/operator-evidence.webp" width="652" height="729" loading="lazy"
+                     alt="Inspection screen showing an attached garment photo, an observation, and options to report a defect or uncertainty.">
+              </picture>
+              <figcaption>Operator app screenshot · Demo data</figcaption>
+            </figure>
+            <div class="product-copy">
+              <h3 id="operator-evidence-title">Document the condition</h3>
+              <p>Record observations as each check is done. Take or attach photos when the retailer’s guide calls for evidence.</p>
+            </div>
+          </article>
+
+          <article class="product-panel" id="operator-sort" aria-labelledby="operator-sort-title" data-product-panel>
+            <figure class="product-visual">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/operator-sort-mobile.webp" width="398" height="626">
+                <img src="assets/operator-sort.webp" width="530" height="628" loading="lazy"
+                     alt="Operator app confirmation showing Grade A and instructing the operator to place the demo sweater in the green tote.">
+              </picture>
+              <figcaption>Operator app screenshot · Demo data</figcaption>
+            </figure>
+            <div class="product-copy">
+              <h3 id="operator-sort-title">Record a provisional grade</h3>
+              <p>The operator records a grade and sorts the garment as directed. In this example, a restock candidate goes to the green tote.</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="inspection-outcomes" aria-labelledby="inspection-outcomes-title">
+          <div>
+            <h3 id="inspection-outcomes-title">Example inspection outcomes</h3>
+            <p>Agree the inspection guide and grading criteria with Atar. Operators can flag uncertain cases for review before the retailer makes a restock decision.</p>
+          </div>
+          <dl class="inspection-outcome-list">
+            <div>
+              <dt>Restock candidate</dt>
+              <dd>The garment passes the agreed checks and can be considered for resale.</dd>
+            </div>
+            <div>
+              <dt>Item mismatch</dt>
+              <dd>The garment differs from the SKU, size, or product details on the return.</dd>
+            </div>
+            <div>
+              <dt>Missing tags</dt>
+              <dd>A tag required by the retailer’s guide is absent.</dd>
+            </div>
+            <div>
+              <dt>Visible damage</dt>
+              <dd>The operator records a visible issue such as a tear or stain.</dd>
+            </div>
+            <div>
+              <dt>Requires further review</dt>
+              <dd>The operator cannot verify a detail and flags the garment for review.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="platform-related">
+          <section id="admin" aria-labelledby="admin-title">
+            <h3 id="admin-title">Admin panel</h3>
+            <p>Atar’s operations team manages drop-off points and guides, tracks returns, and reviews item outcomes.</p>
+            <figure class="platform-admin-visual">
+              <img src="assets/product-admin.webp" width="1048" height="597" loading="lazy"
+                   alt="Admin panel showing the returns registry for a demo fashion retailer.">
+              <figcaption>Admin panel screenshot · Demo data</figcaption>
+            </figure>
+          </section>
+
+          <section class="platform-roadmap" id="self-service" aria-labelledby="platform-roadmap-title">
+            <h3 id="platform-roadmap-title">Roadmap</h3>
+            <dl>
+              <dt>AI-assisted inspection</dt>
+              <dd>Help operators review condition evidence and surface possible issues.</dd>
+              <dt>Self-service inspection stations</dt>
+              <dd>Guide shoppers through photo capture and garment handover.</dd>
+            </dl>
+          </section>
         </div>
       </div>
     </section>

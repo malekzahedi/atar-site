@@ -592,32 +592,40 @@ button {
   background: var(--surface);
 }
 
-.values + .values {
-  padding-block-start: 0;
-  border-block-start: 0;
+.retailer-benefits-list {
+  margin: clamp(29px, 4vw, 52px) 0 0;
+  padding: 0;
+  border-block-start: 1px solid var(--line);
+  list-style: none;
 }
 
-.benefit-grid {
+.retailer-benefit {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-block-start: clamp(31px, 4.3vw, 55px);
-  border-block: 1px solid var(--line);
+  grid-template-columns: auto minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 7px clamp(14px, 2.8vw, 36px);
+  padding-block: clamp(20px, 2.2vw, 28px);
+  border-block-end: 1px solid var(--line);
 }
 
-.benefit {
-  padding: 28px clamp(22px, 3.3vw, 42px) 31px;
+.retailer-benefit h3 {
+  font: 400 clamp(1.625rem, 3vw, 2.5rem) / 1.04 var(--serif);
+  letter-spacing: -0.02em;
 }
 
-.benefit:first-child {
-  padding-inline-start: 0;
+.retailer-benefit p,
+.retailer-benefits-pilot p {
+  max-width: 62ch;
+  color: var(--muted);
 }
 
-.benefit:last-child {
-  padding-inline-end: 0;
-}
-
-.benefit + .benefit {
-  border-inline-start: 1px solid var(--line);
+.retailer-benefits-pilot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-block-start: clamp(22px, 3vw, 36px);
 }
 
 .benefit-icon {
@@ -710,23 +718,6 @@ button {
   content: "";
 }
 
-.benefit h3,
-.workflow-steps h3 {
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  letter-spacing: -0.025em;
-  line-height: 1.16;
-}
-
-.benefit h3 {
-  margin-block-start: 18px;
-}
-
-.benefit p,
-.workflow-steps p {
-  margin-block-start: 9px;
-  color: var(--muted);
-}
-
 .workflow {
   background: var(--dark);
   color: var(--on-dark);
@@ -788,6 +779,9 @@ button {
 
 .workflow-steps h3 {
   margin-block-start: 3px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.16;
 }
 
 .workflow-steps p {
@@ -1140,8 +1134,8 @@ button {
 }
 
 @media (max-width: 960px) {
-  .desktop-break {
-    display: none;
+  .retailer-benefit {
+    grid-template-columns: auto minmax(0, 0.75fr) minmax(0, 1.25fr);
   }
 
   .hero h1 {
@@ -1327,28 +1321,12 @@ button {
     min-height: 0;
   }
 
-  .benefit-grid {
-    grid-template-columns: minmax(0, 1fr);
-    border-block-end: 0;
+  .retailer-benefit {
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .benefit,
-  .benefit:first-child,
-  .benefit:last-child {
-    padding: 22px 0;
-    border-block-end: 1px solid var(--line);
-  }
-
-  .benefit + .benefit {
-    border-inline-start: 0;
-  }
-
-  .benefit h3 {
-    margin-block-start: 13px;
-  }
-
-  .benefit p {
-    max-width: 54ch;
+  .retailer-benefit > p {
+    grid-column: 1 / -1;
   }
 
   .workflow-layout {

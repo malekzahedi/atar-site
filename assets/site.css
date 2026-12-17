@@ -477,7 +477,7 @@ button {
   justify-content: flex-start;
   color: var(--sage-ink);
   font-size: 0.875rem;
-  text-decoration-color: var(--chart-rest);
+  text-decoration-color: var(--chart-rest, var(--line));
 }
 
 .returns-split {
@@ -1382,6 +1382,87 @@ button {
   font-size: 0.9375rem;
 }
 
+.customer-benefits {
+  padding-block: clamp(52px, 6vw, 88px);
+  border-block-start: 1px solid var(--line);
+}
+
+.customer-benefits-layout {
+  display: grid;
+  grid-template-areas:
+    "heading handover"
+    "benefits handover";
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  align-items: start;
+  gap: 20px clamp(24px, 5vw, 72px);
+}
+
+.customer-benefits-heading {
+  grid-area: heading;
+}
+
+.customer-benefits-heading h2 {
+  margin-block-start: 0;
+  font-size: clamp(2.05rem, 3.3vw, 3.15rem);
+}
+
+.customer-returns-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 1.8vw, 22px);
+  margin-block-start: 17px;
+}
+
+.customer-returns-stat .returns-stat-value {
+  flex: none;
+  font-size: clamp(2.6rem, 4.1vw, 3.5rem);
+}
+
+.customer-returns-stat .returns-stat-copy {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.customer-handover {
+  grid-area: handover;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  align-self: center;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.customer-handover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.customer-benefits-content {
+  grid-area: benefits;
+}
+
+.customer-benefit-list {
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+.customer-benefit-list > div {
+  padding-block: clamp(11px, 1.2vw, 16px);
+  border-block-end: 1px solid var(--line);
+}
+
+.customer-benefit-list dt {
+  font-weight: 650;
+}
+
+.customer-benefit-list dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 .team {
   border-block: 1px solid var(--line);
   background: var(--surface);
@@ -1623,6 +1704,30 @@ button {
 
   .product-panel {
     min-height: 310px;
+  }
+
+  .customer-handover {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 960px) {
+  .customer-benefits-layout {
+    grid-template-areas:
+      "heading handover"
+      "benefits benefits";
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .customer-benefit-list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    gap: 12px;
+  }
+
+  .customer-benefit-list dd {
+    margin-block-start: 0;
   }
 }
 
@@ -1901,6 +2006,17 @@ button {
 
   .footer-brand {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .customer-benefits-layout {
+    grid-template-areas:
+      "heading"
+      "handover"
+      "benefits";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
   }
 }
 

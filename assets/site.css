@@ -589,9 +589,13 @@ button {
   padding-block: var(--section-space);
 }
 
+.values,
+.customer-benefits {
+  background: var(--surface);
+}
+
 .values {
   border-block-start: 1px solid var(--line);
-  background: var(--surface);
 }
 
 .retailer-benefits-list {
@@ -660,15 +664,9 @@ button {
   transform: rotate(-45deg);
 }
 
-.benefit-icon-exception,
-.benefit-icon-guide {
+.benefit-icon-exception {
   background: var(--tip);
   color: var(--accent);
-}
-
-.benefit-icon-guide {
-  font-size: 1.25rem;
-  font-weight: 700;
 }
 
 .benefit-icon-exception span {
@@ -1310,7 +1308,6 @@ button {
 
 .customer-benefits {
   padding-block: clamp(52px, 6vw, 88px);
-  border-block-start: 1px solid var(--line);
 }
 
 .customer-benefits-layout {

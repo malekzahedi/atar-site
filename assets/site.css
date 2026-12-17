@@ -583,6 +583,7 @@ button {
 .workflow,
 .platform,
 .merchant-report,
+.integration,
 .team,
 .pilot {
   padding-block: var(--section-space);
@@ -1410,6 +1411,199 @@ button {
   line-height: 1.55;
 }
 
+.integration {
+  padding-block-start: clamp(52px, 6.5vw, 92px);
+  border-block-start: 1px solid var(--line);
+}
+
+.integration-heading h2 {
+  max-width: 25ch;
+}
+
+.integration-heading h2 span {
+  display: block;
+}
+
+.integration-heading > p:not(.eyebrow) {
+  max-width: 58ch;
+}
+
+.integration-diagram {
+  --integration-flow-color: var(--sage-ink);
+  --integration-flow-style: dashed;
+  margin-block-start: clamp(22px, 3.8vw, 44px);
+  padding: clamp(14px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.integration-physical {
+  --integration-flow-color: var(--accent);
+  --integration-flow-style: solid;
+}
+
+.integration-diagram-caption,
+.integration-pilot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.integration-diagram-caption {
+  margin-block-end: clamp(15px, 2.2vw, 28px);
+}
+
+.integration-diagram-caption h3,
+.integration-details h3 {
+  font: 400 clamp(1.625rem, 2.6vw, 2.25rem) / 1.05 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.integration-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.integration-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.integration-key li::before {
+  width: 21px;
+  border-block-start: 2px var(--integration-flow-style) var(--integration-flow-color);
+  content: "";
+}
+
+.integration-diagram-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+}
+
+.integration-node {
+  display: grid;
+  min-height: clamp(108px, 11vw, 148px);
+  align-content: center;
+  gap: 5px;
+  padding: clamp(11px, 1.6vw, 21px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.integration-node-atar {
+  background: var(--sage);
+  color: var(--sage-ink);
+  font-size: 0.9375rem;
+}
+
+.integration-node-atar strong {
+  font-size: clamp(1.4rem, 2.3vw, 1.875rem);
+  line-height: 1;
+}
+
+.integration-exchange,
+.integration-transfer {
+  display: grid;
+}
+
+.integration-exchange {
+  gap: clamp(10px, 1.4vw, 17px);
+  padding-block: 8px;
+}
+
+.integration-exchange,
+.integration-diagram-flow > .integration-transfer {
+  align-self: center;
+}
+
+.integration-transfer {
+  gap: 6px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.integration-transfer p {
+  margin-inline: 9px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.integration-track {
+  position: relative;
+  margin-inline: 4px;
+  border-block-start: 2px var(--integration-flow-style) var(--integration-flow-color);
+  color: var(--integration-flow-color);
+}
+
+.integration-track::after {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: 1px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.integration-transfer-return .integration-track::after {
+  inset-inline: 1px auto;
+  transform: rotate(-135deg);
+}
+
+.integration-control {
+  margin-block-start: clamp(12px, 1.9vw, 22px);
+}
+
+.integration-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 56px);
+  margin-block-start: clamp(28px, 4vw, 52px);
+}
+
+.integration-details > section,
+.integration-pilot {
+  padding-block-start: clamp(14px, 2vw, 24px);
+  border-block-start: 1px solid var(--line);
+}
+
+.integration-details ul {
+  margin: 11px 0 0;
+  padding-inline-start: 1.125rem;
+  color: var(--muted);
+}
+
+.integration-details li + li {
+  margin-block-start: 3px;
+}
+
+.integration-pilot {
+  margin-block-start: clamp(24px, 3.5vw, 44px);
+}
+
+.integration-pilot p {
+  max-width: 63ch;
+  color: var(--muted);
+}
+
 .team {
   border-block: 1px solid var(--line);
   background: var(--surface);
@@ -1938,6 +2132,76 @@ button {
 
   .report-metadata > div:last-child {
     grid-column: 1 / -1;
+  }
+
+  .integration-heading h2 {
+    font-size: clamp(2.1rem, 8.7vw, 2.6rem);
+  }
+
+  .integration-heading > p:not(.eyebrow) {
+    margin-block-start: 12px;
+    font-size: 1rem;
+  }
+
+  .integration-diagram-flow,
+  .integration-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .integration-node {
+    min-height: 0;
+    text-align: start;
+    text-wrap: wrap;
+  }
+
+  .integration-exchange {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-inline: 8px;
+    padding-block: 0;
+  }
+
+  .integration-diagram-flow > .integration-transfer {
+    margin-inline: 8px;
+  }
+
+  .integration-transfer {
+    min-height: 54px;
+    grid-template-columns: 14px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .integration-transfer p {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding-block: 8px;
+    text-align: start;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .integration-track {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    justify-self: center;
+    margin: 4px 0;
+    border-block-start: 0;
+    border-inline-start: 2px var(--integration-flow-style) var(--integration-flow-color);
+  }
+
+  .integration-track::after,
+  .integration-transfer-return .integration-track::after {
+    inset-inline: -5px auto;
+  }
+
+  .integration-track::after {
+    inset-block: auto 1px;
+    transform: rotate(135deg);
+  }
+
+  .integration-transfer-return .integration-track::after {
+    inset-block: 1px auto;
+    transform: rotate(-45deg);
   }
 
   .parcel-interest {

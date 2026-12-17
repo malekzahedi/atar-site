@@ -1078,34 +1078,6 @@ button {
   line-height: 1.4;
 }
 
-.platform-roadmap {
-  margin-block-start: clamp(32px, 5vw, 64px);
-  padding-block-start: clamp(18px, 3vw, 31px);
-  border-block-start: 1px solid var(--line);
-}
-
-.platform-roadmap h3 {
-  font: 400 clamp(1.65rem, 2.4vw, 2rem) / 1.05 var(--serif);
-  letter-spacing: -0.02em;
-}
-
-.platform-roadmap dl {
-  margin: 12px 0 0;
-}
-
-.platform-roadmap dt {
-  font-weight: 650;
-}
-
-.platform-roadmap dd {
-  margin: 0;
-  color: var(--muted);
-}
-
-.platform-roadmap dd + dt {
-  margin-block-start: 13px;
-}
-
 .merchant-report {
   --report-inset: clamp(15px, 2.5vw, 32px);
   padding-block-start: clamp(52px, 6.5vw, 92px);
@@ -1431,8 +1403,7 @@ button {
   margin-block-end: clamp(15px, 2.2vw, 28px);
 }
 
-.integration-diagram-caption h3,
-.integration-details h3 {
+.integration-diagram-caption h3 {
   font: 400 clamp(1.625rem, 2.6vw, 2.25rem) / 1.05 var(--serif);
   letter-spacing: -0.02em;
 }
@@ -1547,31 +1518,10 @@ button {
   margin-block-start: clamp(12px, 1.9vw, 22px);
 }
 
-.integration-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 4vw, 56px);
-  margin-block-start: clamp(28px, 4vw, 52px);
-}
-
-.integration-details > section,
-.integration-pilot {
-  padding-block-start: clamp(14px, 2vw, 24px);
-  border-block-start: 1px solid var(--line);
-}
-
-.integration-details ul {
-  margin: 11px 0 0;
-  padding-inline-start: 1.125rem;
-  color: var(--muted);
-}
-
-.integration-details li + li {
-  margin-block-start: 3px;
-}
-
 .integration-pilot {
   margin-block-start: clamp(24px, 3.5vw, 44px);
+  padding-block-start: clamp(14px, 2vw, 24px);
+  border-block-start: 1px solid var(--line);
 }
 
 .integration-pilot p {
@@ -2118,8 +2068,7 @@ button {
     font-size: 1rem;
   }
 
-  .integration-diagram-flow,
-  .integration-details {
+  .integration-diagram-flow {
     grid-template-columns: minmax(0, 1fr);
   }
 

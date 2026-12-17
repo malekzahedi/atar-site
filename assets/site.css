@@ -582,6 +582,7 @@ button {
 .values,
 .workflow,
 .platform,
+.merchant-report,
 .team,
 .pilot {
   padding-block: var(--section-space);
@@ -1181,6 +1182,206 @@ button {
   margin-block-start: 13px;
 }
 
+.merchant-report {
+  --report-inset: clamp(15px, 2.5vw, 32px);
+  padding-block-start: clamp(52px, 6.5vw, 92px);
+  border-block-start: 1px solid var(--line);
+  background: var(--sand);
+}
+
+.report-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: end;
+  column-gap: clamp(24px, 5vw, 72px);
+}
+
+.report-intro .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.report-intro > p:not(.eyebrow) {
+  max-width: 33ch;
+}
+
+.report-switcher {
+  margin-block-start: clamp(24px, 4vw, 46px);
+}
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block-end: 12px;
+}
+
+.report-switcher .product-tabs {
+  width: min(100%, 360px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.report-sheet {
+  --report-route-bg: var(--sage);
+  --report-route-ink: var(--sage-ink);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.report-sheet-exception {
+  --report-route-bg: var(--tip);
+  --report-route-ink: var(--accent);
+}
+
+.report-sheet + .report-sheet:not([role="tabpanel"]) {
+  margin-block-start: 16px;
+}
+
+.report-sheet :where(dl, dd) {
+  margin: 0;
+}
+
+.report-header,
+.report-metadata,
+.report-details,
+.report-uses {
+  padding-inline: var(--report-inset);
+}
+
+.report-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 28px;
+  padding-block: clamp(16px, 2vw, 26px);
+}
+
+.report-header h3 {
+  font: 400 clamp(1.95rem, 3.2vw, 2.85rem) / 1.03 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+.report-sku {
+  margin-block-start: 6px;
+}
+
+.report-routing {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 8px clamp(12px, 2vw, 26px);
+  padding: 10px clamp(12px, 1.6vw, 20px);
+  border-radius: 6px;
+  background: var(--report-route-bg);
+  color: var(--report-route-ink);
+}
+
+.report-routing dd,
+.report-metadata dd {
+  margin-block-start: 2px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.report-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 0.8fr)) minmax(0, 1.4fr);
+  gap: 10px 20px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-routing dt,
+.report-metadata dt,
+.report-photos figcaption,
+.report-sku {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.report-metadata dt,
+.report-photos figcaption,
+.report-sku {
+  color: var(--muted);
+}
+
+.report-details,
+.report-uses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 42px);
+  padding-block: clamp(16px, 2vw, 24px);
+}
+
+.report-sheet h4 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.report-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 16px);
+  margin-block-start: 12px;
+}
+
+.report-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.report-photos figcaption {
+  margin-block-start: 5px;
+}
+
+.report-findings {
+  margin-block-start: 8px;
+}
+
+.report-findings > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2px 12px;
+  padding-block: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.report-findings > div + div {
+  border-block-start: 1px solid var(--line);
+}
+
+.report-findings dt,
+.report-exception-note {
+  font-weight: 650;
+}
+
+.report-exception-note {
+  color: var(--accent);
+}
+
+.report-uses {
+  border-block-start: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.report-uses p {
+  max-width: 48ch;
+  margin-block-start: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 .team {
   border-block: 1px solid var(--line);
   background: var(--surface);
@@ -1654,6 +1855,39 @@ button {
 
   .product-visual img {
     max-height: none;
+  }
+
+  .report-intro,
+  .report-header,
+  .report-details,
+  .report-uses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-intro h2 {
+    font-size: clamp(2.1rem, 8.7vw, 2.6rem);
+  }
+
+  .report-intro > p:not(.eyebrow) {
+    margin-block-start: 12px;
+    font-size: 1rem;
+  }
+
+  .report-routing {
+    column-gap: 10px;
+    padding-inline: 10px;
+  }
+
+  .report-routing dt {
+    font-size: 0.8125rem;
+  }
+
+  .report-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-metadata > div:last-child {
+    grid-column: 1 / -1;
   }
 
   .parcel-interest {

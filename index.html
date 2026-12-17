@@ -455,6 +455,172 @@
       </div>
     </section>
 
+    <section class="merchant-report" id="inspection-report" aria-labelledby="inspection-report-title">
+      <div class="shell">
+        <div class="section-heading report-intro">
+          <p class="eyebrow">Merchant visibility</p>
+          <h2 id="inspection-report-title">Know what is coming back before it arrives.</h2>
+          <p>See what the operator verified at drop-off. Use the record to prepare warehouse intake and apply your own refund policy.</p>
+        </div>
+
+        <div class="report-switcher" data-product-tabs>
+          <div class="report-controls">
+            <p><strong>Example inspection report</strong></p>
+            <div class="product-tabs" data-tablist aria-label="Inspection report examples">
+              <a class="product-tab" id="report-tab-restock" href="#report-restock" data-tab>Restock candidate</a>
+              <a class="product-tab" id="report-tab-exception" href="#report-exception" data-tab>Exception detected</a>
+            </div>
+          </div>
+
+          <article class="report-sheet" id="report-restock" aria-labelledby="report-restock-title" data-product-panel>
+            <header class="report-header">
+              <div>
+                <h3 id="report-restock-title">Oatmeal knit sweater</h3>
+                <p class="report-sku">SKU DEMO-KNIT-01</p>
+              </div>
+              <dl class="report-routing">
+                <div>
+                  <dt>Preliminary grade</dt>
+                  <dd>A</dd>
+                </div>
+                <div>
+                  <dt>Recommended disposition</dt>
+                  <dd>Restock candidate</dd>
+                </div>
+              </dl>
+            </header>
+
+            <dl class="report-metadata">
+              <div>
+                <dt>Return ID</dt>
+                <dd>DEMO-1042</dd>
+              </div>
+              <div>
+                <dt>Retailer order ID</dt>
+                <dd>ORD-DEMO-7816</dd>
+              </div>
+              <div>
+                <dt>Inspected at</dt>
+                <dd><time datetime="2026-12-12T10:42:00+01:00">12 Dec 2026 · 10:42 CET</time></dd>
+              </div>
+            </dl>
+
+            <div class="report-details">
+              <div>
+                <h4>Inspection photos</h4>
+                <div class="report-photos">
+                  <figure>
+                    <img src="assets/return-inspection-small.webp" width="800" height="533" loading="lazy"
+                         alt="The operator checks the neckline label on the oatmeal knit sweater.">
+                    <figcaption>Neckline view</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="assets/report-cuff-clear.webp" width="720" height="480" loading="lazy"
+                         alt="Close-up of clean knit fabric and intact ribbing at the left cuff.">
+                    <figcaption>Left cuff</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div>
+                <h4>Operator findings</h4>
+                <dl class="report-findings">
+                  <div><dt>Expected garment</dt><dd>Crew-neck knit sweater · Size M · Oatmeal</dd></div>
+                  <div><dt>Product identity</dt><dd>Match · SKU, size and colour verified</dd></div>
+                  <div><dt>Required tags</dt><dd>Present</dd></div>
+                  <div><dt>Observed condition</dt><dd>No relevant visible defects observed</dd></div>
+                  <div><dt>Detected exceptions</dt><dd>None recorded</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <footer class="report-uses">
+              <div>
+                <h4>Warehouse intake</h4>
+                <p>Prepare the garment for restock after your intake checks.</p>
+              </div>
+              <div>
+                <h4>Refund review</h4>
+                <p>Check refund eligibility against the verified garment and its recorded condition.</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="report-sheet report-sheet-exception" id="report-exception" aria-labelledby="report-exception-title" data-product-panel>
+            <header class="report-header">
+              <div>
+                <h3 id="report-exception-title">Oatmeal knit sweater</h3>
+                <p class="report-sku">SKU DEMO-KNIT-01</p>
+              </div>
+              <dl class="report-routing">
+                <div>
+                  <dt>Preliminary grade</dt>
+                  <dd>B</dd>
+                </div>
+                <div>
+                  <dt>Recommended disposition</dt>
+                  <dd>Hold for further review</dd>
+                </div>
+              </dl>
+            </header>
+
+            <dl class="report-metadata">
+              <div>
+                <dt>Return ID</dt>
+                <dd>DEMO-1043</dd>
+              </div>
+              <div>
+                <dt>Retailer order ID</dt>
+                <dd>ORD-DEMO-7817</dd>
+              </div>
+              <div>
+                <dt>Inspected at</dt>
+                <dd><time datetime="2026-12-12T11:18:00+01:00">12 Dec 2026 · 11:18 CET</time></dd>
+              </div>
+            </dl>
+
+            <div class="report-details">
+              <div>
+                <h4>Inspection photos</h4>
+                <div class="report-photos">
+                  <figure>
+                    <img src="assets/return-inspection-small.webp" width="800" height="533" loading="lazy"
+                         alt="The operator checks the neckline label on the oatmeal knit sweater.">
+                    <figcaption>Neckline view</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="assets/report-cuff-stain.webp" width="720" height="480" loading="lazy"
+                         alt="Close-up showing a small brown stain in the knit fabric just above the left cuff.">
+                    <figcaption>Stain above left cuff</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div>
+                <h4>Operator findings</h4>
+                <dl class="report-findings">
+                  <div><dt>Expected garment</dt><dd>Crew-neck knit sweater · Size M · Oatmeal</dd></div>
+                  <div><dt>Product identity</dt><dd>Match · SKU, size and colour verified</dd></div>
+                  <div><dt>Required tags</dt><dd>Present</dd></div>
+                  <div><dt>Observed condition</dt><dd>Small brown stain above the left cuff</dd></div>
+                  <div><dt>Detected exceptions</dt><dd class="report-exception-note">Visible stain · Requires review</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <footer class="report-uses">
+              <div>
+                <h4>Warehouse intake</h4>
+                <p>Plan a separate intake check for the flagged garment.</p>
+              </div>
+              <div>
+                <h4>Refund review</h4>
+                <p>Use the photos and inspection timestamp to assess refund eligibility or review a condition dispute.</p>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="team" id="team" aria-labelledby="team-title">
       <div class="shell">
         <div class="section-heading">

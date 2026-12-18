@@ -20,7 +20,7 @@ function initializeMobileMenu() {
     setOpen(!header.hasAttribute("data-menu-open"));
   });
 
-  navigation.addEventListener("click", (event) => {
+  header.addEventListener("click", (event) => {
     if (event.target.closest("a[href]")) setOpen(false);
   });
 
@@ -129,5 +129,53 @@ function initializeProductTabs(switcher) {
   });
 }
 
+function initializeInquiryForm() {
+  const form = document.querySelector("[data-inquiry-form]");
+  const endpoint = form?.dataset.inquiryEndpoint?.trim();
+  const googleDeployment = /^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[\w.-]+)\/s\/[\w-]+\/exec$/;
+  if (!endpoint || !googleDeployment.test(endpoint)) return;
+
+  const emailOptions = document.querySelector("[data-inquiry-email-options]");
+  const submitButton = form.querySelector("button[type=submit]");
+  const status = form.querySelector("[data-inquiry-status]");
+  const purpose = form.elements.namedItem("inquiry_type");
+  let submitting = false;
+
+  function selectPurposeFromLink() {
+    if (window.location.hash === "#pilot-information") purpose.value = "pilot_information";
+    if (window.location.hash === "#talk") purpose.value = "discovery_call";
+  }
+
+  selectPurposeFromLink();
+  window.addEventListener("hashchange", selectPurposeFromLink);
+
+  form.addEventListener("invalid", (event) => {
+    const optionalFields = event.target.closest("details");
+    if (optionalFields) optionalFields.open = true;
+  }, true);
+
+  form.addEventListener("submit", (event) => {
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+
+    submitting = true;
+    submitButton.disabled = true;
+    status.textContent = "Sending your inquiry…";
+  });
+
+  window.addEventListener("pageshow", () => {
+    submitting = false;
+    submitButton.disabled = false;
+    status.textContent = "";
+  });
+
+  form.action = endpoint;
+  form.hidden = false;
+  emailOptions.hidden = true;
+}
+
 initializeMobileMenu();
 document.querySelectorAll("[data-product-tabs]").forEach(initializeProductTabs);
+initializeInquiryForm();

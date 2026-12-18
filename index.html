@@ -81,7 +81,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-site-header>
-    <div class="shell header-layout">
+    <nav class="shell header-layout" aria-label="Main navigation">
       <a class="brand" href="./" aria-label="Atar home">
         <span class="brand-mark" aria-hidden="true">
           <img src="assets/ATAR_Logo_Transparent.svg" width="72" height="66" alt="">
@@ -89,22 +89,21 @@
         <span class="brand-name">ATAR</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle hidden>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle hidden>
         <span>Menu</span>
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
 
-      <nav class="site-nav" id="site-navigation" aria-label="Main navigation" data-site-nav>
+      <div class="site-nav" id="site-navigation" data-site-nav>
         <a href="#values">Values</a>
         <a href="#how-it-works">How it works</a>
         <a href="#platform">Platform</a>
         <a href="#team">Team</a>
-        <a href="#faq">FAQ</a>
-        <a class="button button-primary mobile-pilot" href="#pilot">Let's book a pilot discovery call <span aria-hidden="true">→</span></a>
-      </nav>
+        <a href="faq.html">FAQ</a>
+      </div>
 
-      <a class="button button-primary header-cta" href="#pilot">Let's book a pilot discovery call <span aria-hidden="true">→</span></a>
-    </div>
+      <a class="button button-primary header-cta" href="#talk" aria-label="Request a discovery call">Discovery call <span aria-hidden="true">→</span></a>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -117,7 +116,7 @@
         </h1>
         <p class="hero-description">Atar transforms parcel-shop drop-offs into your first quality control point. Identify resellable garments earlier, catch return exceptions, and reduce unnecessary reverse logistics costs.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#pilot">Let's book a pilot discovery call <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="#talk">Request a discovery call <span aria-hidden="true">→</span></a>
           <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -276,7 +275,7 @@
 
         <div class="retailer-benefits-pilot">
           <p>Use your own returns to evaluate Atar against your current process.</p>
-          <a class="button button-primary" href="#pilot">Let's book a pilot discovery call <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="#talk">Discuss your returns <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -421,7 +420,6 @@
         <div class="section-heading report-intro">
           <p class="eyebrow">Merchant visibility</p>
           <h2 id="inspection-report-title">Know what is coming back before it arrives.</h2>
-          <p>See what the operator verified at drop-off. Use the record to prepare warehouse intake and apply your own refund policy.</p>
         </div>
 
         <div class="report-switcher" data-product-tabs>
@@ -494,16 +492,6 @@
               </div>
             </div>
 
-            <footer class="report-uses">
-              <div>
-                <h4>Warehouse intake</h4>
-                <p>Prepare the garment for restock after your intake checks.</p>
-              </div>
-              <div>
-                <h4>Refund review</h4>
-                <p>Check refund eligibility against the verified garment and its recorded condition.</p>
-              </div>
-            </footer>
           </article>
 
           <article class="report-sheet report-sheet-exception" id="report-exception" aria-labelledby="report-exception-title" data-product-panel>
@@ -635,7 +623,7 @@
 
         <div class="integration-pilot">
           <p>Bring your custom returns system or third-party logistics provider to the pilot discussion. We’ll scope data exchange, evidence sharing and shipment updates with your team.</p>
-          <a class="text-link" href="#pilot">Discuss your integration <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#talk">Discuss your integration <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -688,142 +676,91 @@
       </div>
     </section>
 
-    <section class="faq" id="faq" aria-labelledby="faq-title">
+    <section class="faq-callout" id="faq" aria-labelledby="faq-callout-title">
       <div class="shell">
-        <div class="section-heading">
-          <h2 id="faq-title">Questions from retailers.</h2>
-        </div>
-
-        <div class="faq-groups">
-          <section class="faq-group">
-            <h3>Integration and adoption</h3>
-            <div class="faq-items">
-              <details>
-                <summary>Do we need to replace our existing returns portal?</summary>
-                <p>You can keep your existing returns portal. During pilot planning, we’ll agree on how it shares return authorizations with Atar and receives inspection results.</p>
-              </details>
-              <details>
-                <summary>Can Atar work with our existing warehouse or 3PL?</summary>
-                <p>Yes. During pilot planning, we’ll agree on how your warehouse or third-party logistics provider (3PL) receives sorted garments and inspection records.</p>
-              </details>
-              <details>
-                <summary>What product and return information does Atar require?</summary>
-                <p>Atar uses the return authorization and product details such as SKU, size and colour. Reference photos can help staff identify the garment. We’ll confirm the required fields during pilot planning.</p>
-              </details>
-              <details>
-                <summary>Can we define our own garment inspection criteria?</summary>
-                <p>Yes. You set the acceptance criteria. Parcel-shop staff follow the agreed guide for each garment or category, including which checks to make and when to capture evidence.</p>
-              </details>
-            </div>
-          </section>
-
-          <section class="faq-group">
-            <h3>Inspection and quality control</h3>
-            <div class="faq-items">
-              <details>
-                <summary>Who performs the garment inspection?</summary>
-                <p>Parcel-shop staff inspect garments at drop-off. Atar’s operator app guides the checks and lets staff record their observations and a preliminary grade.</p>
-              </details>
-              <details>
-                <summary>What defects and exceptions can Atar identify?</summary>
-                <p>Staff can flag stains, visible damage and changes in shape, as well as missing items or mismatches such as the wrong size or garment. The checks depend on your inspection guide.</p>
-              </details>
-              <details>
-                <summary>How is inspection quality validated?</summary>
-                <p>The pilot can compare drop-off grades with warehouse rechecks against the same criteria. We’ll agree on what to sample and how to assess grading agreement during pilot planning.</p>
-              </details>
-              <details>
-                <summary>What happens when a garment's condition is uncertain?</summary>
-                <p>The operator records the uncertainty and sorts the garment for further review. We’ll agree on who reviews it and how during pilot planning.</p>
-              </details>
-              <details>
-                <summary>Can we independently verify Atar's grading results?</summary>
-                <p>Yes. Your warehouse team can recheck tagged garments and compare its own grades with the linked drop-off inspection records.</p>
-              </details>
-            </div>
-          </section>
-
-          <section class="faq-group">
-            <h3>Operations and responsibility</h3>
-            <div class="faq-items">
-              <details>
-                <summary>Who decides when to approve a refund?</summary>
-                <p>Your team decides under your refund policy and risk controls. Atar provides inspection findings and a preliminary grade to inform that decision.</p>
-              </details>
-              <details>
-                <summary>What happens to damaged or incorrect garments?</summary>
-                <p>Staff flag these garments and sort them separately from restock candidates. You set the policy for what happens next. We’ll agree on who handles each step during pilot planning.</p>
-              </details>
-              <details>
-                <summary>How are inspected garments transported to our warehouse?</summary>
-                <p>The pilot plan groups sorted garments into cartons by grade for transport to your warehouse or 3PL. We’ll agree on the carrier, pickup schedule, service levels and transport liability during pilot planning.</p>
-              </details>
-              <details>
-                <summary>Where is the service currently available?</summary>
-                <p>Atar’s pilot is scoped to the Netherlands. We’ll confirm participating parcel shops and eligible warehouse destinations during pilot planning.</p>
-              </details>
-              <details>
-                <summary>How are garments tracked after inspection?</summary>
-                <p>Each inspected garment has a record linked to the return. During pilot planning, we’ll agree on how to match those records to consolidated shipments and which shipment updates your team receives.</p>
-              </details>
-            </div>
-          </section>
-
-          <section class="faq-group">
-            <h3>Commercial considerations</h3>
-            <div class="faq-items">
-              <details>
-                <summary>What does an Atar pilot involve?</summary>
-                <p>A pilot can start with one parcel shop and an agreed set of garments. We’ll set the inspection criteria together and compare results with your current returns process.</p>
-              </details>
-              <details>
-                <summary>How much does the service cost?</summary>
-                <p>We’ll agree on pricing during pilot planning once the inspection and transport scope is clear.</p>
-              </details>
-              <details>
-                <summary>What return volume is required?</summary>
-                <p>During pilot planning, we’ll review your return volumes and agree on a sample that covers the garment categories and outcomes you want to test.</p>
-              </details>
-              <details>
-                <summary>How do we measure potential savings?</summary>
-                <p>Compare the pilot’s cost per returned item with your current process. Include transport, parcel-shop staff time, warehouse handling and Atar fees. Track time to restock alongside cost.</p>
-              </details>
-            </div>
-          </section>
-
-          <section class="faq-group">
-            <h3>Privacy and security</h3>
-            <div class="faq-items">
-              <details>
-                <summary>What customer and order information does Atar require?</summary>
-                <p>Atar uses the retailer’s return reference to look up which items are authorized for return. We’ll review which order and customer fields your integration needs during pilot planning.</p>
-              </details>
-              <details>
-                <summary>How is inspection evidence stored and accessed?</summary>
-                <p>Atar links inspection notes and any photos to the return. During pilot planning, we’ll review how evidence is stored and protected, who can access it and how long it’s kept.</p>
-              </details>
-            </div>
-          </section>
-        </div>
+        <h2 id="faq-callout-title">Got Questions? <a href="faq.html">See our FAQ</a></h2>
       </div>
     </section>
 
-    <section class="pilot" id="pilot" aria-labelledby="pilot-title">
-      <div class="shell">
-        <div class="pilot-layout">
-          <div class="pilot-copy">
-            <p class="eyebrow">Retailer pilot</p>
-            <h2 id="pilot-title">Try Atar with your own returns.</h2>
-            <p>We’ll agree on which garments to inspect, what counts as ready to restock, and what to measure against your current process.</p>
-            <div class="pilot-actions">
-              <a class="button button-primary" href="mailto:parham@atarrobotics.com?subject=Atar%20returns%20pilot">Let's book a pilot discovery call <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="Atar.pdf" download>Download pilot proposal (PDF)</a>
+    <section class="contact" id="talk" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <h2 id="contact-title">Let's explore what <em>earlier returns inspection</em> could mean for your business.</h2>
+
+        <div class="contact-panel" id="pilot-information">
+          <div class="contact-email-options" data-inquiry-email-options>
+            <div>
+              <a class="button button-primary" href="mailto:parham@atarrobotics.com?subject=Atar%20discovery%20call">Request a discovery call <span aria-hidden="true">→</span></a>
+              <p>Email us to arrange a short introductory conversation about your returns process.</p>
+            </div>
+            <div>
+              <a class="text-link" href="mailto:parham@atarrobotics.com?subject=Atar%20pilot%20information">Request pilot information <span aria-hidden="true">→</span></a>
+              <p>Ask what a pilot could look like for your team.</p>
             </div>
           </div>
-          <p class="parcel-interest">
-            <strong>25</strong>
-            <span>parcel shops have expressed interest in working with Atar.</span>
-          </p>
+
+          <form method="post" data-inquiry-form data-inquiry-endpoint="" hidden>
+            <fieldset class="contact-purpose">
+              <legend>What would you like to do?</legend>
+              <label>
+                <input type="radio" name="inquiry_type" value="discovery_call" checked>
+                Request a discovery call
+              </label>
+              <label>
+                <input type="radio" name="inquiry_type" value="pilot_information">
+                Request pilot information
+              </label>
+            </fieldset>
+
+            <div class="contact-fields">
+              <label>Full name
+                <input name="full_name" autocomplete="name" maxlength="120" pattern=".*\S.*" required>
+              </label>
+              <label>Work email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label class="contact-field-wide">Company name
+                <input name="company" autocomplete="organization" maxlength="160" pattern=".*\S.*" required>
+              </label>
+            </div>
+
+            <details class="contact-details">
+              <summary>Add details about your returns (optional)</summary>
+              <div class="contact-fields">
+                <label>Company website
+                  <input name="website" type="url" autocomplete="url" placeholder="https://" maxlength="300">
+                </label>
+                <label>Estimated monthly return volume
+                  <select name="monthly_returns">
+                    <option value="">Select a range</option>
+                    <option>Under 500</option>
+                    <option>500–1,999</option>
+                    <option>2,000–4,999</option>
+                    <option>5,000–19,999</option>
+                    <option>20,000 or more</option>
+                  </select>
+                </label>
+                <label class="contact-field-wide">Current returns management solution
+                  <input name="returns_solution" maxlength="160">
+                </label>
+                <label class="contact-field-wide">Main returns challenge
+                  <textarea name="challenge" rows="3" maxlength="600"></textarea>
+                </label>
+              </div>
+            </details>
+
+            <div hidden>
+              <label>Leave this field empty <input name="office_address" autocomplete="off" tabindex="-1"></label>
+            </div>
+
+            <p class="contact-privacy" id="inquiry-privacy">Atar uses the details you submit to respond to your inquiry and discuss a potential pilot.</p>
+            <button class="button button-primary" type="submit" aria-describedby="inquiry-privacy">Send inquiry <span aria-hidden="true">→</span></button>
+            <p class="contact-status" role="status" data-inquiry-status></p>
+          </form>
+        </div>
+
+        <div class="contact-links">
+          <p>Email Atar at <a href="mailto:parham@atarrobotics.com">parham@atarrobotics.com</a></p>
+          <a class="text-link" href="Atar.pdf" download>Download pilot overview (PDF) <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -848,11 +785,12 @@
             <li><a href="#how-it-works">How it works</a></li>
             <li><a href="#platform">Platform</a></li>
             <li><a href="#team">Team</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#pilot">Retailer pilot</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="#pilot-information">Pilot information</a></li>
+            <li><a href="#talk">Contact</a></li>
           </ul>
         </nav>
-        <div class="footer-contact" id="talk">
+        <div class="footer-contact">
           <p class="footer-heading">Contact</p>
           <a href="mailto:parham@atarrobotics.com">parham@atarrobotics.com</a>
         </div>

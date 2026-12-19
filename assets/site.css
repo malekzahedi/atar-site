@@ -618,19 +618,9 @@ button {
   letter-spacing: -0.02em;
 }
 
-.retailer-benefit p,
-.retailer-benefits-pilot p {
+.retailer-benefit p {
   max-width: 62ch;
   color: var(--muted);
-}
-
-.retailer-benefits-pilot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 28px;
-  margin-block-start: clamp(22px, 3vw, 36px);
 }
 
 .benefit-icon {
@@ -2019,7 +2009,7 @@ button {
 
   .header-layout {
     min-height: 62px;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(0, max-content);
     gap: 0 10px;
   }
 
@@ -2029,6 +2019,8 @@ button {
     grid-row: 1;
     padding-inline: 12px;
     font-size: 0.875rem;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .header-cta span {
@@ -2390,13 +2382,13 @@ button {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   .header-layout {
     column-gap: 8px;
   }
 
   .header-cta {
-    padding-inline: 8px;
+    padding: 8px;
   }
 
   .menu-toggle {
@@ -2412,7 +2404,9 @@ button {
   .header-layout .brand-name {
     font-size: 1.25rem;
   }
+}
 
+@media (max-width: 360px) {
   .hero h1 {
     font-size: clamp(2.25rem, 11vw, 2.5rem);
   }

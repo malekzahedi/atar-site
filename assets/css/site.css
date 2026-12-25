@@ -143,14 +143,14 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
 .answer{padding:0 56px 26px 0;font-size:clamp(1.125rem,.78rem + .38vw,1.3125rem);line-height:1.5;color:var(--ink-2);max-width:42em;text-wrap:pretty}
 @supports (interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;opacity:0;overflow:clip;transition:height var(--t-panel) var(--settle),opacity var(--t-micro) var(--ease),content-visibility var(--t-panel) allow-discrete}details[open]::details-content{height:auto;opacity:1}}
 @media (prefers-reduced-motion:reduce){details::details-content,summary .v{transition:none}}
-.end{background:var(--forest);padding:clamp(96px,15vh,170px) 0 clamp(72px,12vh,130px)}.end .h1{font-size:clamp(2.625rem,min(7.9vw,15.5vh),9rem);line-height:.94;letter-spacing:-.05em;text-wrap:balance}.end .lede{margin-top:clamp(28px,5.6vh,64px);max-width:27em;color:var(--chalk)}.end .act{margin-top:34px;align-items:center;gap:8px 26px}.end .act .btn:first-child{--h:60px;font-size:1.1875rem}.end .act .link{padding:14px 0;font-weight:600;letter-spacing:-.014em}.end .want{margin-top:16px;max-width:30em;font-weight:500;font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.45;color:var(--chalk-2);text-wrap:pretty}
+.end{background:var(--forest);padding:clamp(96px,15vh,170px) 0 clamp(72px,12vh,130px)}.end .h1{font-size:clamp(min(2.625rem,14.5vw),min(7.9vw,15.5vh),9rem);line-height:.94;letter-spacing:-.05em;text-wrap:balance}.end .lede{margin-top:clamp(28px,5.6vh,64px);max-width:27em;color:var(--chalk)}.end .act{margin-top:34px;align-items:center;gap:8px 26px}.end .act .btn:first-child{--h:60px;font-size:1.1875rem}.end .act .link{padding:14px 0;font-weight:600;letter-spacing:-.014em}.end .want{margin-top:16px;max-width:30em;font-weight:500;font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.45;color:var(--chalk-2);text-wrap:pretty}
 @media (min-width:1000px){.end .h1{grid-column:1/-1}.end .lede,.end .want{grid-column:1/6}.end .act{grid-area:2/6/4/13;margin-top:clamp(28px,5.6vh,64px)}}
 /* the last seam: it is sewn while the end of the page comes up */
 .foot{padding:0 0 34px;background:var(--forest)}.foot .shell{position:relative;padding-top:clamp(40px,6vh,64px)}.foot .shell::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--stitch) 0 9px,transparent 9px 15px)}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.foot .shell::before{animation:sew linear both;animation-timeline:view();animation-range:entry 0% entry 320px}}}@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 main:not(:has(.end))+.foot .shell::before{content:none}
 @media (min-width:1000px){.foot .brand{grid-column:1/6}.foot .cols{grid-column:6/13;margin-top:0!important}.foot .legal{grid-column:1/-1}}
-.foot .brand{font-size:2rem}.foot .brand svg{height:34px}.foot .cols{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:clamp(40px,8vw,130px);margin-top:54px}.foot h2{font-weight:400;font-size:0.9375rem;color:var(--ink-2);margin-bottom:12px}.foot .cols a{display:inline-block;padding:6px 0;font-weight:600;font-size:1.0625rem;letter-spacing:-.016em;text-decoration:none;white-space:nowrap}
+.foot .brand{font-size:2rem}.foot .brand svg{height:34px}.foot .cols{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(28px,8vw - 16px,130px);margin-top:54px}.foot h2{font-weight:400;font-size:0.9375rem;color:var(--ink-2);margin-bottom:12px}.foot .cols a{display:inline-block;padding:6px 0;font-weight:600;font-size:1.0625rem;letter-spacing:-.016em;text-decoration:none;overflow-wrap:anywhere}
 @media (hover:hover){.foot .cols a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.5px}}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:clamp(48px,8vh,80px);padding-top:22px;border-top:1px solid var(--line);font-size:0.9375rem;color:var(--ink-2)}
 
@@ -169,9 +169,9 @@ main:not(:has(.end))+.foot .shell::before{content:none}
 }
 
 /* one column: the words stand beside the pile, where the picture leaves room for them */
-@media (min-width:350px) and (max-width:820px){.gains .g3{display:grid;grid-template-columns:42% 58%}.g3 .obj{grid-area:1/1/2/3}.g3 .tx{grid-area:1/2;position:relative;margin-top:clamp(84px,29vw,190px)}.g3 .h3{font-size:clamp(1.875rem,5.4vw,2.75rem)}}
+@media (min-width:350px) and (max-width:820px){.gains .g3{display:grid;grid-template-columns:42% 58%}.g3 .obj{grid-area:1/1/2/3}.g3 .tx{grid-area:1/2;position:relative;overflow-wrap:anywhere;margin-top:clamp(84px,29vw,190px)}.g3 .h3{font-size:clamp(1.875rem,5.4vw,2.75rem)}}
 @media (min-width:561px) and (max-width:820px){.g3 .obj img{width:auto;height:min(76vh,860px)}}
-@media (max-width:560px){.mkt{padding-bottom:4vh}.s3 .viz{height:76px;margin-top:22px}.end .act{flex-direction:column;align-items:stretch}.end .act .link{align-self:center}}
+@media (max-width:560px){.mkt{padding-bottom:4vh}.s3 .viz{height:76px;margin-top:22px}.end .act{flex-direction:column;align-items:stretch}.end .act .link{align-self:center}.end .act .btn:first-child{height:auto;min-height:var(--h);white-space:normal;text-align:center}}
 
 /* upright: what it is and what to do come first, the sweater takes the rest of the first screen */
 @media (max-width:820px) and (min-height:481px){
@@ -254,11 +254,13 @@ main:not(:has(.end))+.foot .shell::before{content:none}
 .swing .thumb{width:38px;height:38px;border-radius:10px}.swing .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--day);font-size:19px}
 .swing .go{display:grid;place-items:center;height:46px;margin-top:8px!important;border-radius:15px;background:var(--forest);color:#fff;font-weight:600;font-size:16px}
 .sw{position:relative;width:42px;height:26px;border-radius:13px;background:#CBD3CF}.sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,26,21,.3)}.sw.on{background:var(--pass)}.sw.on i{left:19px}
+/* a small window with letters set far larger in the browser (never at ordinary sizes): long words break, buttons get a second line */
+@media (max-width:17em){h1,h2,h3,p,dt,dd,summary{overflow-wrap:anywhere}.nb{white-space:normal}.nav .btn{display:none}.btn{height:auto;min-height:var(--h);padding:.45em 1em;white-space:normal;text-align:center}.hero .act{flex-direction:column;align-items:stretch}}
 /* very low windows, for example a phone held sideways */
 @media (max-height:520px) and (min-width:560px){
   .js .prob.on .fig{bottom:206px;font-size:31vh}.js .prob.on .says li{top:calc(100% - 178px);bottom:auto;width:min(36vw,300px)}
   .says .h3{font-size:1.375rem}.says p{margin-top:8px;font-size:0.9688rem;line-height:1.36}
-  .hero .say{max-width:calc(100vw - 100svh - 40px)}.end .tx{max-width:calc(55vw - var(--gut))}
+  .hero .say{max-width:calc(100vw - 100svh - 40px)}
   .js .sol.on .head h2{font-size:clamp(1.5rem,3.5vw,2.125rem);max-width:calc(100vw - 104vh)}.js .sol.on .says li{bottom:28px;width:min(34vw,280px)}
 }
 

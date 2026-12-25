@@ -14,6 +14,7 @@ if (!root.classList.contains('js')) {
 }
 
 // ---- header: opens out at the top of the page, gathers into a plate after it ----
+let back = () => {};                                                // after a jump, or when the page is shown again, the plate is there
 const nav = $('.nav');
 if (nav) {
   const brand = $('.brand', nav), go = $('.go', nav), btn = $('.btn', nav), plate = $('.plate', nav), more = $('.more', nav);
@@ -47,16 +48,18 @@ if (nav) {
   const main = $('.hero .btn'); if (main) new IntersectionObserver(([e]) => nav.classList.toggle('calm', e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(main); else nav.classList.remove('calm');
 
   // while a product is being shown the plate leaves, and comes back with the first move upwards. At the end the large button takes over
-  const shows = new Set(); let last = scrollY, way = 0, down = false, closing = false;
+  const shows = new Set(); let last = scrollY, way = 0, down = false, closing = false, stage;
   const rest = () => nav.classList.toggle('rest', closing || (down && shows.size > 0));
-  const stage = new IntersectionObserver(es => { for (const e of es) shows[e.isIntersecting ? 'add' : 'delete'](e.target); if (!shows.size) { way = 0; down = false; } rest(); }, { rootMargin: '-15% 0px -35% 0px' });
-  for (const s of $$('#benefits,#how-it-works')) stage.observe(s);
-  const end = $('#talk [data-open]'); if (end) new IntersectionObserver(([e]) => { closing = e.isIntersecting; rest(); }, { threshold: .75 }).observe(end);
+  const seen = es => { for (const e of es) shows[e.isIntersecting ? 'add' : 'delete'](e.target); if (!shows.size) { way = 0; down = false; } rest(); };
+  back = () => { last = scrollY; way = 0; down = false; rest(); };
+  addEventListener('pageshow', back); addEventListener('popstate', () => requestAnimationFrame(back));
+  const end = $('#talk [data-open]'); if (end) new IntersectionObserver(([e]) => { closing = e.intersectionRatio > .74; rest(); }, { threshold: .75 }).observe(end);
   addEventListener('scroll', () => { const d = scrollY - last; last = scrollY; if (!d || !shows.size) return; if (Math.abs(d) > innerHeight * .7) { way = 0; down = false; } else { way = way * d < 0 ? d : way + d; if (way > 32) down = true; else if (way < -14) down = false; } rest(); }, { passive: true });   // a jump is no scrolling: after it the plate is there
 
   const links = $$('.go a', nav), part = { problem: 0, market: 0, 'the-solution': 1, handover: 1, benefits: 1, 'how-it-works': 1, integration: 1, team: 2 };
   const said = es => { for (const e of es) if (e.isIntersecting) links.forEach((a, j) => j === part[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
-  let io; const watch = () => { io?.disconnect(); io = new IntersectionObserver(said, { rootMargin: `-${Math.round(innerHeight * .45)}px 0px -${Math.round(innerHeight * .54)}px 0px` }); for (const s of $$('main>[id]')) io.observe(s); };   // in pixels: percentages would count the width
+  let io; const watch = () => { io?.disconnect(); io = new IntersectionObserver(said, { rootMargin: `-${Math.round(innerHeight * .45)}px 0px -${Math.round(innerHeight * .54)}px 0px` }); for (const s of $$('main>[id]')) io.observe(s);
+    stage?.disconnect(); stage = new IntersectionObserver(seen, { rootMargin: `-${Math.round(innerHeight * .15)}px 0px -${Math.round(innerHeight * .35)}px 0px` }); for (const s of $$('#benefits,#how-it-works')) stage.observe(s); };   // in pixels: percentages would count the width
   watch(); addEventListener('resize', watch);
 }
 
@@ -67,7 +70,7 @@ addEventListener('click', e => {
   const id = a.hash.slice(1), t = document.getElementById(id);
   if (!t) return;
   e.preventDefault();
-  const jump = () => id === 'top' ? scrollTo({ top: 0, behavior: 'instant' }) : t.scrollIntoView({ behavior: 'instant' });
+  const jump = () => { if (id === 'top') scrollTo({ top: 0, behavior: 'instant' }); else t.scrollIntoView({ behavior: 'instant' }); back(); };
   history.pushState(null, '', a.hash);
   if (document.startViewTransition) document.startViewTransition(jump); else jump();
   if (!t.hasAttribute('tabindex')) t.tabIndex = -1;

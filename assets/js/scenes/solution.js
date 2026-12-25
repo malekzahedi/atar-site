@@ -54,6 +54,7 @@ export default async function solution(sec) {
     // wide windows have room for the record above the words: four photos, two by two
     const q = clamp(H * .142, 84, 156), foot = Math.max(H * .09, 64) + Math.max(says[1].offsetHeight, says[2].offsetHeight);
     rec = phone || low ? null : { x: edge, y: H - foot - 2 * q - Math.max(10, q * .09) - clamp(H * .05, 28, 52), q, gap: Math.max(10, q * .09) };
+    if (rec?.y < 96) rec = null;                                       // very large letters: then the words have the room
     // phones and low windows: things fill the room between the navigation and the words; the garment keeps its size, only the cartons need more room
     if (phone || low) {
       const area = J.rest.map((_, i) => { const e = says[Math.min(i, 3)]; return phone ? [14, 84, W - 14, e.offsetTop - 24] : [edge + e.offsetWidth + 26, 88, W - 18, H - 14]; });

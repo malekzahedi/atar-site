@@ -10,15 +10,15 @@ export function customerPhone(host, { photo, item = ITEM, price = ['49', '95'], 
   const n = make(`<div class="dev ${mini ? 'bare' : 'pho'}"><div class="scr">${mini ? '' : '<div class="isl"></div>'}
   <div class="pt" data-v="start"><p class="own">Your brand<i>Order 7816</i></p><p class="q" style="margin-top:44px">What’s going back?</p><p class="h">Free, and without a box.</p><ul class="pick"><li class="on"><span class="thumb">${im(photo.front)}</span><span><b>${item.name}</b><small>Size ${item.size}, too small</small></span>${CK}</li><li><span class="thumb">${im(photo.navy)}</span><span><b>Navy sweater</b><small>Size ${item.size}</small></span>${CK}</li><li><span class="thumb">${im(photo.rust)}</span><span><b>Rust sweater</b><small>Size ${item.size}</small></span>${CK}</li></ul><div class="ac"><button class="pb" type="button" tabindex="-1"><span>Return 1 item</span><i class="sh"></i></button></div></div>
   <div class="pt" data-v="code"><p class="q">Bring it as it is</p><p class="h">No box, no label. Just this code.</p><div class="pcard pass"><div class="up"><p><b>${item.name}</b><small>Size ${item.size}</small></p><span class="tag">${item.ret}</span>${im(photo.front)}</div><div class="cut"></div><div class="dn">${qr()}</div></div></div>
-  <div class="pt" data-v="agree"><p class="q">Is this how you handed it in?</p><p class="h">Four photos. No marks found.</p><div class="four">${[['front', 'Front'], ['back', 'Back'], ['cuffs', 'Cuffs'], ['seams', 'Seams']].map(([k, t]) => shot(photo, k, t)).join('')}</div><div class="ac"><button class="pb" type="button" tabindex="-1"><span>Yes, that’s right</span><i class="sh"></i></button><button class="pb q2" type="button" tabindex="-1">Something’s off</button></div></div>
+  <div class="pt" data-v="agree"><p class="q">This is how you handed it in.</p><p class="h">Four photos. No marks found.</p><div class="four">${[['front', 'Front'], ['back', 'Back'], ['cuffs', 'Cuffs'], ['seams', 'Seams']].map(([k, t]) => shot(photo, k, t)).join('')}</div><p class="same">${CK}The shop has the same record</p></div>
   <div class="pt" data-v="refund"><p class="q">Your refund is on its way</p><p class="amt">€${price[0]}<sup>${price[1]}</sup></p><div class="lie">${im(photo.front)}</div><ul class="pcard tl"><li>${CK}Handed in</li><li>${CK}Checked together</li><li>${CK}Refund approved</li></ul></div>
   </div></div>`);
-  host.append(n); const V = Object.fromEntries($$('[data-v]', n).map(x => [x.dataset.v, x])), names = Object.keys(V), rows = $$('.tl .ck', n), pick = $$('.pick .ck', n);
-  const api = { el: n, V, fit(h) { put(n, 'height', h + 'px'); n.classList.toggle('low', h < 478); }, draw({ a, b = a, k = 1, press = 0, pick: pk = 1, times = [1, 1, 1] }) {
+  host.append(n); const V = Object.fromEntries($$('[data-v]', n).map(x => [x.dataset.v, x])), names = Object.keys(V), rows = $$('.tl .ck', n), pick = $$('.pick .ck', n), both = $('.same .ck', n);
+  const api = { el: n, V, fit(h) { put(n, 'height', h + 'px'); n.classList.toggle('low', h < 478); }, draw({ a, b = a, k = 1, press = 0, pick: pk = 1, times = [1, 1, 1], same = 1 }) {
     const fw = names.indexOf(b) >= names.indexOf(a) ? 1 : -1;
     for (const v in V) { const on = v === b ? 1 : v === a && k < 1 ? 1 : 0; show(V[v], on); if (!on) continue; put(V[v], 'zIndex', (v === b) === (fw > 0) ? '2' : '1'); const x = a === b || k >= 1 ? 0 : v === b ? (fw > 0 ? 100 * (1 - k) : -24 * (1 - k)) : (fw > 0 ? -24 * k : 100 * k); put(V[v], 'transform', x ? `translateX(${x.toFixed(2)}%)` : 'none'); }
     const p = $('.pb', V[k < .5 ? a : b]); if (p) { put(p, 'transform', press ? `scale(${(1 - .03 * press).toFixed(4)})` : 'none'); put($('.sh', p), 'opacity', (.3 * press).toFixed(3)); }
-    tick(pick[0], pk); rows.forEach((r, i) => tick(r, times[i]));
+    tick(pick[0], pk); tick(both, same); rows.forEach((r, i) => tick(r, times[i]));
   } }; api.draw({ a: 'start' }); return api;
 }
 

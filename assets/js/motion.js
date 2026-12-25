@@ -36,17 +36,31 @@ export const $$ = (q, n = document) => [...n.querySelectorAll(q)];
 // exact critically damped follower; w = stiffness (1/s)
 export const follow = (s, to, w, dt) => { const d = s.x - to, b = s.v + w * d, e = Math.exp(-w * dt); s.x = to + (d + b * dt) * e; s.v = (s.v - w * b * dt) * e; if (Math.abs(s.x - to) < .01 && Math.abs(s.v) < .5) { s.x = to; s.v = 0; return false; } return true; };
 
-export const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+// Does the visitor want less motion? Everybody asks here, nobody asks the browser: Chrome loses the change
+// if a script reads the query in the very same frame, and a running scene reads it in every frame.
+const query = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null, told = [];
+export const calm = { matches: !!query?.matches, addEventListener: (_, f) => { told.push(f); } };
+query?.addEventListener?.('change', e => { calm.matches = e.matches; for (const f of told) f(e); });
 
 // One clock for the page. A scene is { el, near?, frame(now, dt) -> true while it wants more frames }.
 // It runs only while its element is on screen, and stops by itself when nothing moves.
 const scenes = new Set(); let raf = 0, last = 0;
-const loop = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let more = false; for (const s of scenes) if (s.on) { if (s.dirty || s.busy) { s.dirty = false; s.busy = !!s.frame(now / 1000, dt); } more ||= s.busy || s.dirty; } if (more) raf = requestAnimationFrame(loop); };
+// A section goes back to its plain words. If the reader is already past it, the page stays where it is for the eye.
+export const plain = el => {
+  const r = el.getBoundingClientRect(), past = r.bottom < innerHeight / 2, h = document.documentElement;
+  h.style.overflowAnchor = 'none'; el.classList.remove('on', 'play'); el.classList.add('plain');
+  if (past) scrollBy({ top: el.getBoundingClientRect().bottom - r.bottom, behavior: 'instant' });
+  requestAnimationFrame(() => requestAnimationFrame(() => { h.style.overflowAnchor = ''; }));
+};
+// one scene that fails must not stop the others: it leaves the clock
+const run = (s, f, ...a) => { try { return f?.apply(s, a); } catch (err) { scenes.delete(s); s.on = false; io.unobserve(s.el); plain(s.el.closest('[data-scene]') || s.el); console.warn('Scene stopped', err); } };
+const loop = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let more = false; for (const s of scenes) if (s.on) { if (s.dirty || s.busy) { s.dirty = false; s.busy = !!run(s, s.frame, now / 1000, dt); } more ||= s.on && (s.busy || s.dirty); } if (more && !raf) raf = requestAnimationFrame(loop); };
 export const wake = s => { if (s) s.dirty = true; else for (const x of scenes) x.dirty = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 let io;
 export function scene(s) {
   scenes.add(s); s.on = false; s.dirty = true;
-  io ||= new IntersectionObserver(es => { for (const e of es) { const x = e.target._scene; x.on = e.isIntersecting; if (x.on) { x.enter?.(); wake(x); } else x.leave?.(); } }, { rootMargin: '15% 0px' });
+  io ||= new IntersectionObserver(es => { for (const e of es) { const x = e.target._scene; x.on = e.isIntersecting && scenes.has(x); if (x.on) { run(x, x.enter); wake(x); } else run(x, x.leave); } }, { rootMargin: '15% 0px' });
   s.el._scene = s; io.observe(s.el); return s;
 }
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+calm.addEventListener('change', () => wake());                   // switched on while the page is open: everything goes to its resting state

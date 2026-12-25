@@ -106,7 +106,7 @@ export default async function problem(sec) {
       if (!lens.k) { lens.x.x = tx; lens.y.x = ty; lens.x.v = lens.y.v = 0; lens.k = 1; }
       more = !!(follow(lens.x, tx, 11, dt) | follow(lens.y, ty, 11, dt));
       const lx = clamp(lens.x.x, G.x + q * .4, G.x + G.side - q * .4) - q / 2, ly = clamp(lens.y.x, G.y + q * .4, G.y + G.side - q * .4) - q / 2;
-      g.fillStyle = `rgba(7,24,17,${(.84 * dark).toFixed(3)})`; g.beginPath(); g.rect(0, 0, W, H); g.roundRect(lx, ly, q, q, q * .24); g.fill('evenodd');
+      g.fillStyle = `rgba(7,24,17,${(.84 * dark).toFixed(3)})`; g.beginPath(); g.rect(0, 0, W, H); rrect(g, lx, ly, q, q, q * .24, true); g.fill('evenodd');
       g.globalAlpha = dark; g.strokeStyle = '#F3F6F4'; g.lineWidth = 3; rrect(g, lx, ly, q, q, q * .24); g.stroke(); g.globalAlpha = 1;
     } else lens.k = 0;
 

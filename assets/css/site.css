@@ -54,7 +54,8 @@ section,header.hero{position:relative}
 @container (max-width:520px){.js .prob.on .post{font-size:max(0.875rem,3.9cqw);line-height:1.16;gap:4cqw;padding-top:2.8cqw}.js .prob.on .post span{max-width:5.4em}.js .prob.on .post i{height:max(26px,8cqw)}}
 .js .prob.on .fig{display:block;position:absolute;z-index:2;left:var(--edge);margin-left:-.055em;bottom:calc(var(--foot) + 11.75rem);font-weight:600;font-size:min(23vw,42vh,25rem);line-height:.74;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .js .prob.on .says li{bottom:auto;top:calc(100% - var(--foot) - 9.875rem)}
-.prob .talk p{position:absolute;z-index:3;left:0;top:0;width:max-content;padding:16px 20px;white-space:nowrap;border-radius:22px;background:#fff;color:var(--ink);font-weight:600;font-size:clamp(1.0625rem,1.35vw,1.3125rem);line-height:1.22;letter-spacing:-.02em;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.prob .talk p{position:absolute;z-index:3;left:0;top:0;width:max-content;display:flex;align-items:center;gap:.72em;padding:11px 28px 11px 11px;white-space:nowrap;border-radius:60px;background:#fff;color:var(--ink);font-weight:600;font-size:clamp(1.0625rem,1.35vw,1.3125rem);line-height:1.22;letter-spacing:-.02em;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.prob .talk i{display:grid;place-items:center;width:clamp(48px,3.7vw,58px);aspect-ratio:1;border-radius:50%;background:#E6DAC3}.prob .talk .t2 i{background:var(--forest);color:#fff}.prob .talk svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.prob .talk b{display:block;font-weight:500;font-size:max(.9375rem,.76em);line-height:1.3;letter-spacing:-.008em;color:#55605B}
 .js .prob.on .talk{display:block}
 
 /* ---- the opportunity ---- */
@@ -65,7 +66,8 @@ section,header.hero{position:relative}
 .stat .src{margin-top:16px;font-size:clamp(.9375rem,.66rem + .32vw,1.0625rem);color:var(--ink-2)}.stat .src a{display:inline-block;padding:11px 0;margin:-11px 0}
 .stat .viz canvas{display:block;width:100%;height:100%}
 .s1 .shell{display:grid;grid-template-columns:1fr min(44vw,680px);align-items:center;gap:40px}.s1 .viz{aspect-ratio:1}
-.s2 .viz{height:clamp(120px,15vw,250px);margin-top:clamp(28px,3.4vw,56px)}.s3 .viz{height:clamp(130px,17vw,290px);margin-top:clamp(28px,3.4vw,56px)}
+.s2 .shell{display:grid;grid-template:auto auto 1fr/repeat(12,1fr);column-gap:24px}.s2 .tx{display:contents}.s2 .big{grid-column:1/-1}.s2 :is(.what,.src){grid-column:1/6}.s2 .src{grid-row:3}.s2 .viz{grid-area:2/7/4/13;aspect-ratio:1500/1180;margin-top:clamp(20px,2.6vw,38px)}
+.s3 .viz{height:clamp(130px,17vw,290px);margin-top:clamp(28px,3.4vw,56px)}
 
 /* ---- the solution: the look frame finds the garment, opens, and daylight comes in ---- */
 .sol .h2{max-width:18em;font-size:clamp(2rem,4.3vw,4.5rem);line-height:1.03}
@@ -84,17 +86,23 @@ section,header.hero{position:relative}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(16px,1.7vw,28px);margin-top:clamp(40px,6vh,76px)}.pair img{width:100%;height:clamp(320px,min(43vw,68vh),770px);object-fit:cover;border-radius:40px}
 .pair picture{position:relative;display:block}.pair .soon{position:absolute;left:clamp(16px,1.6vw,24px);bottom:clamp(16px,1.6vw,24px);font-size:clamp(1rem,1.1vw,1.125rem);box-shadow:0 1px 2px rgba(15,26,21,.12),0 10px 24px -10px rgba(15,26,21,.34)}
 @supports (corner-shape:squircle){.pair img{border-radius:66px}}.pair .h3{margin-top:26px}.pair p{margin-top:10px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);max-width:24em;text-wrap:pretty}
-.gain{--air:18vh;padding-bottom:6vh}.gains{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:clamp(90px,14vh,170px);margin-top:clamp(60px,9vh,110px)}
+.gain{--air:18vh;padding-bottom:6vh}.gains,.g1,.g2{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}.gains{row-gap:clamp(110px,19vh,210px);margin-top:clamp(56px,8vh,100px)}
 .gains article{position:relative}.gains .tx p{margin-top:12px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);text-wrap:pretty}.gains .tx .small{font-size:0.9375rem;margin-top:14px}
 .gains .h3{font-size:clamp(1.75rem,2.7vw,2.75rem);line-height:1.06;letter-spacing:-.036em}
 .gains img{width:100%;height:auto}
-.g1{grid-column:1/8}.g1 .tx{max-width:25em;margin-top:26px}.g2{grid-column:8/13}.g3{grid-column:1/5}.g3 .tx{margin-top:26px}.g4{grid-column:5/13}
+/* first the customers, then the saving: each has the whole width to itself */
+.g1,.g2{grid-column:1/-1;align-items:center}:is(.g1,.g2) .h3{font-size:clamp(2.125rem,4vw,4.125rem);line-height:.99;letter-spacing:-.042em;text-wrap:balance}:is(.g1,.g2) .tx>.h3+p{margin-top:20px;max-width:25em}.g2 .tx{grid-column:1/7}.g1 .obj{grid-column:1/9;margin-left:-4%}.g1 .tx{grid-column:9/13}.g3{grid-column:1/5}.g3 .tx{margin-top:26px}.g4{grid-column:5/13}
 .g4 .tx{max-width:27em;margin-bottom:38px;margin-left:clamp(0px,4vw,64px)}
-.five{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0 -4px}@media (min-width:821px) and (max-width:1439px),(max-width:560px){.five{max-width:320px}}
+.five{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0 -4px}@media (max-width:560px){.five{max-width:320px}}
 .five button{height:44px;padding:0 17px;border:0;border-radius:14px;background:rgba(15,26,21,.06);font-weight:600;font-size:1.0312rem;letter-spacing:-.016em;cursor:pointer;transition:background-color var(--t-micro) var(--ease),color var(--t-micro) var(--ease)}
 .five button[aria-pressed=true]{background:var(--forest);color:#fff}
+/* with room beside the phone the four promises are large words, and a thread is sewn down along them, as in How it works */
+@media (min-width:821px){.five{display:block;margin:clamp(30px,5vh,52px) 0 0;padding-left:26px}.five li{position:relative}.five li::before,.five li::after{content:"";position:absolute;left:-26px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,rgba(15,26,21,.17) 0 7px,transparent 7px 11px)}.five li::after{background:repeating-linear-gradient(180deg,var(--thread) 0 7px,transparent 7px 11px);clip-path:inset(0 0 calc(100% - 100%*var(--p,0)) 0)}
+  .five button,.five button[aria-pressed=true]{height:auto;padding:.2em .3em .24em 0;border-radius:8px;background:none;color:#6B756F;font-size:clamp(1.5rem,2.3vw,2.375rem);line-height:1.2;letter-spacing:-.034em;transition:color var(--t-panel) var(--ease)}.five button[aria-pressed=true]{color:var(--ink)}
+  .g2 .small{margin-top:clamp(22px,3vh,32px)!important}}
+@media (hover:hover) and (min-width:821px){.five button:hover{color:var(--ink)}}
 /* what the scripts put here has its place from the start, so nothing on the page ever moves */
-.g2,.g4,.three li{container-type:inline-size}.g2 .hand{margin-top:36px;display:flex;justify-content:center;height:min(684.8px,206.76cqw)}.g4 .desk{min-height:75.64cqw}
+.g2,.g4,.three li{container-type:inline-size}.g2 .hand{grid-column:7/13;display:flex;justify-content:center;height:clamp(560px,86vh,800px)}.g4 .desk{min-height:75.64cqw}
 
 /* ---- how it works: the product itself ---- */
 .how{padding-bottom:16vh}.how .stage{position:relative}
@@ -109,12 +117,11 @@ section,header.hero{position:relative}
 .three li>p{margin-top:10px;font-size:var(--fs-lede);line-height:1.42;color:var(--ink-2);max-width:22em;text-wrap:pretty}
 .keep{margin-top:clamp(54px,9vh,110px);font-weight:600;font-size:var(--fs-h3);letter-spacing:-.026em;line-height:1.2}
 /* ---- team ---- */
-.team{--air:14vh;--pw:min(320px,40vw);--pg:clamp(20px,4vw,64px);padding-bottom:14vh}.team .h2{max-width:15em}.team .two{display:flex;gap:var(--pg);margin-top:clamp(40px,6vh,72px)}.team .two li{width:var(--pw)}
-.team .two img{width:100%;height:auto;border-radius:34px;background:var(--shade)}@supports (corner-shape:squircle){.team .two img{border-radius:56px;corner-shape:squircle}}
-.team .two .h3{margin-top:20px}.team .two p{color:var(--ink-2);margin:4px 0 0}.team .two .link{display:inline-block;padding:10px 0}
-.team .shell{position:relative}.track,.track dl{display:flex;flex-direction:column;gap:30px}.track dl>div{display:flex;flex-direction:column-reverse}.track dd{font-weight:600;font-size:clamp(3.5rem,6.4vw,6.5rem);line-height:.92;letter-spacing:-.036em;margin-left:-.035em}.track dl>div:first-child dd{margin-left:-.075em}.track dt{margin-top:8px;color:var(--ink-2);max-width:16em}
-@media (min-width:1240px){.team .track{position:absolute;left:max((100% + 24px)*7/12,2*var(--pw) + var(--pg) + 60px);bottom:0}}
-@media (max-width:1239px){.track,.track dl{flex-flow:row wrap;gap:36px clamp(40px,7vw,90px)}.track{margin-top:64px}.track .small{flex-basis:100%}}
+.team{--air:14vh;padding-bottom:14vh}.team .h2{max-width:15em}.team .folk{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(48px,9vh,104px)}
+.team .two{grid-column:1/6;display:grid;gap:clamp(22px,3.2vh,34px);align-content:start}.team .two li{display:flex;align-items:center;gap:clamp(18px,1.9vw,30px)}
+.team .two img{flex:none;width:clamp(104px,9.6vw,146px);height:auto;border-radius:22px;background:var(--shade)}@supports (corner-shape:squircle){.team .two img{border-radius:38px;corner-shape:squircle}}
+.team .two p{color:var(--ink-2);margin:3px 0 0}.team .two .link{display:inline-block;padding:8px 0}
+.track{grid-column:6/13}.track dl{display:flex;flex-wrap:wrap;gap:34px clamp(40px,5vw,84px);margin-top:clamp(26px,4vh,44px)}.track dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.track dd{font-weight:600;font-size:clamp(3.75rem,7.6vw,7.75rem);line-height:.84;letter-spacing:-.038em;margin-left:-.035em}.track dl>div:first-child dd{margin-left:-.075em}.track dt{margin-top:18px;color:var(--ink-2);max-width:15em;text-wrap:balance}
 
 /* ---- questions, closing, footer ---- */
 .ask{--air:12vh;padding-bottom:18vh}.qs{margin:clamp(30px,5vh,56px) 0 34px;max-width:980px}
@@ -136,10 +143,10 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
   .answer{padding-right:0}
   .nav{height:72px;gap:14px}.nav .plate{top:8px;height:58px}.nav .btn{font-size:0.9375rem;padding:0 15px}.nav .brand{padding:9px 0}
   .hero{padding:78px var(--gut) 26px;min-height:0}.table{transform:none}.hero .say{margin-top:0}.table figcaption{max-width:calc(100vw - 2*var(--gut) - 96px)}
-  .s1 .shell{grid-template-columns:1fr}.stat{padding-top:14vh}
-  .g2 .hand{height:min(719px,206.76cqw)}.gains{display:block}.gains article+article{margin-top:90px}.pair{grid-template-columns:1fr;gap:72px}.pair img{height:auto;aspect-ratio:1/.92;border-radius:28px}.g4 .tx{margin-left:0}
+  .s1 .shell{grid-template-columns:1fr}.stat{padding-top:14vh}.s2 .shell,.s2 .tx{display:block}.s2 .viz{margin:34px -6px 0}
+  .g2 .hand{height:min(719px,206.76cqw);margin-top:36px}.gains,.g1,.g2{display:block}.g1 .obj{margin-left:0}.g1 .tx{margin-top:22px}.gains article+article{margin-top:90px}.pair{grid-template-columns:1fr;gap:72px}.pair img{height:auto;aspect-ratio:1/.92;border-radius:28px}.g4 .tx{margin-left:0}
   .three{grid-template-columns:1fr;gap:64px}
-  .team .two li{width:50%}.track,.track dl{flex-direction:column;gap:30px}.track{margin-top:56px}
+  .team .folk{display:block}.track{margin-top:56px}.track dl{gap:34px 44px}
   .end .tx{max-width:none}.end .gar{position:relative;right:auto;top:auto;transform:none;width:calc(100% + 2*var(--gut));max-width:none;margin:10px calc(-1*var(--gut)) -20px}
   .foot .cols{grid-template-columns:auto 1fr;gap:36px clamp(18px,8vw,72px)}.foot .cols a{font-size:1rem}.js .on .says li,.js .prob.on .says li,.js .sol.on .says li{width:auto;right:var(--gut)}
   .js .prob.on{--len:5.2}.js .sol.on{--len:6}.js .sol.on .land{top:66vh}
@@ -176,7 +183,10 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
   html:not(.js) .nav .more{display:none}.nav .btn{transition:transform var(--t-panel) var(--settle),opacity var(--t-panel) var(--ease),visibility 0s,background-color var(--t-micro) var(--ease)}.js .nav.calm .btn{opacity:0;visibility:hidden;transition:transform var(--t-panel) var(--settle),opacity 140ms var(--ease),visibility 0s 140ms}
   .nav .go{position:absolute;left:30px;right:30px;top:70px;display:block;margin:0;transform:none!important;visibility:hidden;opacity:0;transition:opacity 120ms var(--ease),visibility 0s 120ms}.nav.open .go{visibility:visible;opacity:1;transition:opacity var(--t-panel) var(--ease) 90ms,visibility 0s}
   .nav .go a{display:flex;align-items:center;height:56px;padding:0;border-top:1px solid var(--line);border-radius:0;font-size:1.375rem;letter-spacing:-.03em}.nav .go a::after{display:none}.nav .go a[aria-current]{color:var(--thread-ink)}
+  /* without the script, or when it takes longer than four seconds, the links stand open in the header */
+  .nav:not(.menu) .go{left:auto;right:12px;top:24px;display:flex;gap:0;animation:late 0s 4s both}.nav:not(.menu) .go a{height:44px;padding:0 8px;border:0;font-size:1rem;letter-spacing:-.016em}.nav:not(.menu) .more{animation:late 0s 4s reverse both}html:not(.js) .nav .go{animation-delay:0s}.nav:not(.menu,.calm) .btn{animation:late 0s 4s reverse both}html:not(.js) .nav .btn{display:none}
 }
+@keyframes late{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
 @media (max-width:640px){.g4 .desk{min-height:159.1cqw}.g2 .hand{height:min(719px,206.76cqw,max(530px,74svh))}}
 @media (max-width:350px){.nav .brand span{display:none}.foot .cols{grid-template-columns:1fr}}
 @media (pointer:coarse),(max-width:820px){.foot .cols a{padding:10px 0;min-width:44px}}
@@ -191,7 +201,7 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
 @media (hover:hover){.filmpill .pp:hover{background:rgba(15,26,21,.11)}.filmpill .dots button:hover i{background:rgba(15,26,21,.4)}}
 .spot{position:absolute;left:50%;top:50%;visibility:hidden;opacity:0;will-change:transform}.at-counter{z-index:1}.at-phone{z-index:2}.at-window{z-index:3}
 /* until it plays the list already has its later size */
-.js .how:not(.play,.plain) .steps p{display:none}
+.js .how:not(.play,.plain) .steps p{display:none}.how.plain :is(.stage,.pill){display:none!important}
 /* while it plays: a thread is sewn down the list, only the step it has reached is open */
 .how.play .steps li{padding:0 0 0 30px}.how.play .steps li::before{left:30px;top:calc(clamp(8px,1.2vh,12px) + .13em)}
 .how.play .steps li::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--thread) 0 7px,transparent 7px 11px);clip-path:inset(0 0 calc(100% - 100%*var(--p,0)) 0)}
@@ -208,7 +218,7 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
   .js .how:not(.play,.plain) .pill{display:flex!important;height:44px;visibility:hidden}.js .how:not(.play,.plain) .steps{display:grid}.js .how:not(.play,.plain) .steps li{grid-area:1/1;padding:0;visibility:hidden}.js .how:not(.play,.plain) .steps h3{font-size:1.375rem}.js .how:not(.play,.plain) .steps p{display:block;margin-top:4px;max-width:24em}
   .how .win.slim .ls li:nth-child(n+3){display:none}
   @media (max-width:600px){.how .stage{height:clamp(412px,68svh,600px)}}
-  .how.play .steps{display:grid}.how.play .steps li{grid-area:1/1;padding:0;opacity:0;pointer-events:none;transition:opacity 220ms}.how.play .steps li.now{opacity:1}
+  .how.play .steps{display:grid}.how.play .steps li{grid-area:1/1;padding:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 220ms,visibility 220ms}.how.play .steps li.now{opacity:1;visibility:visible}
   .how.play .steps li::before,.how.play .steps li::after,.how.play .steps li i{display:none}.steps button{min-height:0;padding:0;font-size:1.375rem;color:var(--ink);pointer-events:none}.how.play .steps li>div{grid-template-rows:1fr;opacity:1}.how.play .steps li>div p{padding:4px 0 0;font-size:1.0625rem;max-width:24em}.how.play .steps li>div p::after{display:none}
 }
 
@@ -232,9 +242,9 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
 }
 
 /* pinned scenes that do not fit (zoom, very low windows) or have no script: the same words, one below the other */
-.prob:not(.on) .slip,.prob:not(.on) .says li,.sol:not(.on) .says li,.sol:not(.on) .head{opacity:1!important;transform:none!important;width:auto!important}
+.prob:not(.on) .slip,.prob:not(.on) .says li,.sol:not(.on) .says li{opacity:1!important;transform:none!important;width:auto!important}.sol:not(.on) .head{opacity:1!important;transform:none!important}
 .sol:not(.on) .day{clip-path:none!important}.prob:not(.on) canvas,.sol:not(.on) canvas,.sol:not(.on) .over,.sol:not(.on) .ring,.prob:not(.on) .talk,.prob:not(.on) .fig{display:none!important}
-html:not(.js) :is(.viz,.how .stage,.three .obj,.g2 .hand,.g4 .desk){display:none}html:not(.js) .five button{height:auto;padding:4px 10px;background:none;pointer-events:none}html:not(.js) .s1 .shell{display:block}
+html:not(.js) :is(.viz,.how .stage,.three .obj,.g2 .hand,.g4 .desk,.prob canvas,.sol canvas,.sol .over,.sol .ring,.prob .talk,.prob .fig){display:none}html:not(.js) .five button{height:auto;padding:4px 10px;background:none;pointer-events:none}html:not(.js) .s1 .shell{display:block}:is(html:not(.js) .how,.how.plain) .steps{margin-top:28px}
 
 /* colours chosen by the visitor's system: shapes need lines */
 @media (forced-colors:active){

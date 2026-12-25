@@ -42,7 +42,7 @@ export function pinned(tall, draw, rests, end) {
     },
     leave() { first = true; still = null; },
   });
-  measure();
+  measure(); tall.classList.add('ready');
   addEventListener('scroll', () => { if (sc.on) wake(sc); }, { passive: true });
   let t;
   const again = () => { clearTimeout(t); t = setTimeout(() => { measure(); wake(sc); }, 60); };

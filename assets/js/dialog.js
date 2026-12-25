@@ -1,8 +1,8 @@
 // Two dialogs: the discovery call and the film. Loaded when a hand comes near one of the buttons.
-import { make, $, $$ } from './motion.js';
+import { make, $, $$, calm } from './motion.js';
 import { icon } from './icons.js';
 import { stitch } from './stitch.js';
-import { sources, onFail } from './video.js';
+import { onFail } from './video.js';
 
 const MAIL = 'parham@atarrobotics.com';
 const mailto = (s, b) => `mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
@@ -24,7 +24,7 @@ const css = `
 .dlg summary{min-height:58px;padding:8px 2px 8px 0;font-size:1.0625rem}.dlg details>div{display:grid;gap:14px;padding:4px 0 18px}
 @media (max-width:560px){.dlg form{grid-template-columns:1fr}}
 @media (max-height:480px) and (min-width:600px){.dlg{width:min(720px,100vw - 24px)}.dlg .in{padding:26px 34px 30px}.dlg h2 br{display:none}.dlg .acts{grid-template-columns:1fr 1fr;margin-top:20px}}
-.dlg.film{width:min(1180px,100vw - 24px,(100dvh - 24px)*1.777);background:#06120D;aspect-ratio:16/9;overflow:hidden}.dlg.film video{display:block;width:100%;height:100%;object-fit:contain}.dlg.film p{display:grid;place-content:center;gap:8px;height:100%;padding:0 60px;color:#fff;text-align:center;text-wrap:balance}.dlg.film p a{color:inherit;text-underline-offset:.22em}.dlg.film .x{background:rgba(6,18,13,.55);color:#fff}
+.dlg.film{width:min(1180px,100vw - 24px,(100dvh - 24px)*1.777);background:#06120D;aspect-ratio:16/9;overflow:hidden}.dlg.film video{display:block;width:100%;height:100%;object-fit:contain}.dlg.film.bad[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.dlg.film p{padding:8px 16px;color:#fff;text-align:center;text-wrap:balance}.dlg.film p a{color:inherit;text-underline-offset:.22em}.dlg.film .x{background:rgba(6,18,13,.55);color:#fff}
 @media (max-width:700px){.dlg.film{width:calc(100vw - 12px);border-radius:26px}}
 `;
 let styled;
@@ -35,8 +35,12 @@ export function open(kind, from) {
   const d = cache[kind] ||= build[kind]();
   if (!d.isConnected) document.body.append(d);
   const r = from?.getBoundingClientRect(); if (r) d.style.transformOrigin = `${r.left + r.width / 2 - (innerWidth - d.offsetWidth) / 2}px ${r.top < innerHeight / 2 ? '0%' : '100%'}`;
-  const y = document.documentElement; y.style.overflow = 'hidden'; y.style.scrollbarGutter = 'stable';
-  d.showModal(); d.dispatchEvent(new Event('shown'));
+  const y = document.documentElement.style, { overflow, scrollbarGutter } = y;
+  d.showModal();
+  y.overflow = 'hidden'; y.scrollbarGutter = 'stable';
+  d.addEventListener('close', () => { y.overflow = overflow; y.scrollbarGutter = scrollbarGutter; from?.focus({ preventScroll: true }); }, { once: true });
+  d.dispatchEvent(new Event('shown'));
+  return d;
 }
 
 function shell(cls, label, inner) {
@@ -44,7 +48,6 @@ function shell(cls, label, inner) {
   $('.x', d).addEventListener('click', () => d.close());
   let down = false; d.addEventListener('pointerdown', e => { down = e.target === d && e.detail < 2; });
   d.addEventListener('click', e => { if (e.target !== d || !down || e.detail > 1) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
-  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; document.documentElement.style.scrollbarGutter = ''; });
   return d;
 }
 
@@ -57,11 +60,21 @@ const build = {
     return d;
   },
   film() {
-    const d = shell('film', 'The Atar film', `<video controls playsinline preload="none" poster="assets/film/atar-film.webp"><source src="assets/film/atar-film-720.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/film/atar-film.vtt"></video>`), v = $('video', d);
-    onFail(v, () => v.replaceWith(make('<p>The film can’t be played here.<a href="assets/film/atar-film-720.mp4">Open the file</a></p>')));
+    const d = shell('film', 'The Atar film', `<video controls playsinline preload="none" poster="assets/film/atar-film.webp"><source src="assets/film/atar-film-720.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/film/atar-film.vtt"></video><p hidden role="status">The film can’t be played here. <a href="assets/film/atar-film-720.mp4">Open the file</a></p>`), v = $('video', d);
+    let timer;
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const fail = () => { stop(); d.classList.add('bad'); $('p', d).hidden = false; };
+    const wait = () => {
+      if (timer || !d.open || d.classList.contains('bad') || (v.paused && !v.seeking) || v.readyState >= 3) return;
+      timer = setTimeout(() => { stop(); if (d.open && (!v.paused || v.seeking) && v.readyState < 3) fail(); }, 12000);
+    };
+    onFail(v, fail);
+    for (const n of ['play', 'waiting', 'stalled', 'seeking']) v.addEventListener(n, wait);
+    for (const n of ['playing', 'canplay', 'pause', 'ended']) v.addEventListener(n, stop);
+    v.addEventListener('progress', () => { if (timer) { stop(); wait(); } });
     let others = [];   // one film at a time: the page's own loop rests while this one runs
     d.addEventListener('shown', () => { others = $$('video').filter(x => x !== v && !x.paused); for (const x of others) x.pause(); v.play().catch(() => {}); });
-    d.addEventListener('close', () => { v.pause(); for (const x of others) x.play().catch(() => {}); });
+    d.addEventListener('close', () => { stop(); v.pause(); if (!calm.matches) for (const x of others) x.play().catch(() => {}); });
     return d;
   },
 };

@@ -16,12 +16,23 @@ export default function hero(fig) {
   const fine = !small && fig.offsetWidth * devicePixelRatio > 1500;
   const v = make(`<video muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">${sources('hero', small ? 960 : fine ? 1600 : 1200, small ? 960 : 1200)}</video>`);
   v.muted = true; put(v, 'opacity', '0');
-  onFail(v, () => v.remove());
-  pic.closest('picture').after(v);
   // whatever moves by itself can be stopped
-  let held = false; const pp = make('<button class="hold" type="button"></button>'), face = () => { pp.innerHTML = held ? icon.play() : icon.pause(); pp.setAttribute('aria-label', held ? 'Play the animation' : 'Pause the animation'); };
-  pp.addEventListener('click', () => { held = !held; held ? v.pause() : v.play().catch(() => {}); face(); }); face();
-  v.addEventListener('playing', () => fig.append(pp), { once: true });
-  const sc = scene({ el: fig, enter() { if (!held) v.play().catch(() => {}); }, leave() { v.pause(); }, frame() { const t = v.currentTime; put(v, 'opacity', t > MOVES[0] && t < MOVES[1] ? '1' : '0'); let i = LINES.length - 1; while (i && t < LINES[i][0]) i--; if (!v.paused && v.readyState > 2) say(i); return v.isConnected && !v.paused; } });
-  v.addEventListener('playing', () => wake(sc));
+  let held = false, moving = false; const pp = make('<button class="hold" type="button"></button>'), face = () => { pp.innerHTML = held ? icon.play() : icon.pause(); pp.setAttribute('aria-label', held ? 'Play the animation' : 'Pause the animation'); };
+  const play = () => v.play().catch(err => { if (err.name !== 'AbortError' && v.paused && v.isConnected && !calm.matches) { held = true; face(); if (!pp.isConnected) fig.append(pp); } });
+  pp.addEventListener('click', () => { held = !held; held ? v.pause() : play(); face(); }); face();
+  onFail(v, () => { v.remove(); pp.remove(); clearTimeout(timer); line.textContent = ''; });
+  pic.closest('picture').after(v);
+  const sc = scene({ el: fig, enter() { if (!held && !calm.matches && v.isConnected) play(); }, leave() { v.pause(); }, frame() {
+    if (calm.matches || !v.isConnected) return false;
+    const t = v.currentTime; put(v, 'opacity', t > MOVES[0] && t < MOVES[1] ? '1' : '0');
+    let i = LINES.length - 1; while (i && t < LINES[i][0]) i--;
+    const playing = moving && !v.paused && v.readyState > 2; if (playing) say(i); return playing;
+  } });
+  for (const n of ['waiting', 'pause']) v.addEventListener(n, () => { moving = false; });
+  v.addEventListener('playing', () => { if (calm.matches) { v.pause(); return; } moving = true; if (!pp.isConnected) fig.append(pp); wake(sc); });
+  calm.addEventListener('change', () => {
+    pp.hidden = calm.matches;
+    if (calm.matches) { v.pause(); v.currentTime = 0; put(v, 'opacity', '0'); clearTimeout(timer); line.textContent = ''; cur = -1; }
+    else if (sc.on && !held && v.isConnected) play();
+  });
 }

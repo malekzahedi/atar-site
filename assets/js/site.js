@@ -1,9 +1,17 @@
 // Boot: header, controls, dialogs. Every scene is its own small module and is fetched shortly before it is needed.
-import { $, $$, calm } from './motion.js';
+import { $, $$, calm, plain } from './motion.js';
 import { stitch } from './stitch.js';
 import { fits, onFit } from './scroll.js';
 
 const root = document.documentElement;
+
+// This file came very late: the page already stands there in plain words. The scenes stay away, and the reader's place stays put.
+clearTimeout(window.late);
+if (!root.classList.contains('js')) {
+  const here = $$('main>*').find(s => s.getBoundingClientRect().bottom > innerHeight / 2), y = here?.getBoundingClientRect().top;
+  for (const s of $$('.prob,.sol,.how')) { s.classList.remove('on'); s.classList.add('plain'); }
+  root.classList.add('js'); if (here) scrollBy({ top: here.getBoundingClientRect().top - y, behavior: 'instant' });
+}
 
 // ---- header: opens out at the top of the page, gathers into a plate after it ----
 const nav = $('.nav');
@@ -25,11 +33,13 @@ if (nav) {
   let away = false, open = false;
   const state = () => { nav.classList.toggle('up', away || open); nav.classList.toggle('open', open); more.setAttribute('aria-expanded', open); }, menu = on => { if (open !== on) { open = on; state(); } };
   new IntersectionObserver(([e]) => { away = !e.isIntersecting; state(); }).observe(mark);
-  more.addEventListener('click', () => menu(!open));
+  more.addEventListener('click', () => { nav.classList.add('used'); menu(!open); });
   go.addEventListener('click', () => menu(false));
   addEventListener('pointerdown', e => { if (open && !nav.contains(e.target)) menu(false); });
   addEventListener('keydown', e => { if (open && e.key === 'Escape') { menu(false); more.focus(); } });
   nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) menu(false); });
+  if (matchMedia('(max-width:640px)').matches && go.contains(document.activeElement)) menu(true);
+  nav.classList.add('menu');                                        // until here the links stand open in the header, so they work without this file
   document.fonts.ready.then(measure);
   addEventListener('resize', () => { menu(false); measure(); });
 
@@ -37,10 +47,9 @@ if (nav) {
   const main = $('.hero .btn'); if (main) new IntersectionObserver(([e]) => nav.classList.toggle('calm', e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(main); else nav.classList.remove('calm');
 
   const links = $$('.go a', nav), part = { problem: 0, market: 0, 'the-solution': 1, handover: 1, benefits: 1, 'how-it-works': 1, integration: 1, team: 2 };
-  const io = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) links.forEach((a, j) => j === part[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  for (const s of $$('main>*')) if (s.id) io.observe(s);
+  const said = es => { for (const e of es) if (e.isIntersecting) links.forEach((a, j) => j === part[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  let io; const watch = () => { io?.disconnect(); io = new IntersectionObserver(said, { rootMargin: `-${Math.round(innerHeight * .45)}px 0px -${Math.round(innerHeight * .54)}px 0px` }); for (const s of $$('main>[id]')) io.observe(s); };   // in pixels: percentages would count the width
+  watch(); addEventListener('resize', watch);
 }
 
 // ---- long jumps cross-dissolve instead of racing past everything ----
@@ -60,20 +69,25 @@ addEventListener('click', e => {
 for (const b of $$('.btn')) stitch(b);
 
 // ---- dialogs ----
-const dialogs = () => import('./dialog.js');
+const dialogs = () => import('./dialog.js'), modal = typeof window.HTMLDialogElement?.prototype.showModal === 'function';
+let opener;                                                         // one at a time, also while the file is still on its way
 addEventListener('click', e => {
   const o = e.target.closest('[data-open]');
-  if (!o || e.metaKey || e.ctrlKey) return;
-  e.preventDefault();
-  dialogs().then(m => m.open(o.dataset.open, o)).catch(() => { if (o.href) location.href = o.href; });
+  if (!o || !modal || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); if (opener) return; opener = o;
+  dialogs().then(m => m.open(o.dataset.open, o).addEventListener('close', () => { opener = null; }, { once: true })).catch(() => { opener = null; if (o.href) location.href = o.href; });
 });
-for (const o of $$('[data-open]')) o.addEventListener('pointerenter', dialogs, { once: true });
+if (modal) for (const o of $$('[data-open]')) o.addEventListener('pointerenter', () => { dialogs().catch(() => {}); }, { once: true });
 
 // ---- turning the phone or resizing the window keeps the reader's place ----
 let place, width = innerWidth, wait;
 const parts = $$('main>*,.foot');
 addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { if (innerWidth !== width) return; const y = innerHeight / 2; for (const s of parts) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { place = [s, (y - r.top) / r.height]; break; } } }, 140); }, { passive: true });
 addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; if (place) requestAnimationFrame(() => requestAnimationFrame(() => { const r = place[0].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + place[1] * r.height - innerHeight / 2, behavior: 'instant' }); })); });
+
+// ---- on paper all answers are open ----
+let shut; addEventListener('beforeprint', () => { shut ||= $$('main details').map(d => { const was = [d, d.getAttribute('name'), d.open]; d.removeAttribute('name'); d.open = true; return was; }); });
+addEventListener('afterprint', () => { for (const [d, name, open] of shut || []) { d.open = open; if (name) d.setAttribute('name', name); } shut = null; });
 
 // ---- scenes ----
 const tall = $$('.prob,.sol'), loaded = new WeakSet();
@@ -83,10 +97,12 @@ const near = new IntersectionObserver(es => {
     const el = e.target;
     if (el.matches('.prob,.sol') && !el.classList.contains('on')) continue;
     near.unobserve(el); loaded.add(el);
-    import(`./scenes/${el.dataset.scene}.js`).then(m => m.default(el, { calm: calm.matches })).catch(err => { el.classList.remove('on'); el.classList.add('plain'); console.error(err); });
+    // the words never wait for the pictures: a scene that is not ready after ten seconds stays away, and its words simply stand there
+    if (el.matches('.prob,.sol,.how')) setTimeout(() => { if (!el.matches('.ready,.play')) plain(el); }, 10000);
+    import(`./scenes/${el.dataset.scene}.js`).then(m => { if (!el.classList.contains('plain')) return m.default(el, { calm: calm.matches }); }).catch(err => { plain(el); console.error(err); });
   }
 }, { rootMargin: '170% 0px' });
-const start = () => { for (const s of $$('[data-scene]')) near.observe(s); };
+let begun; const start = () => { if (begun) return; begun = true; for (const s of $$('[data-scene]')) near.observe(s); };
 if (!fits()) for (const s of tall) s.classList.remove('on');
 onFit(fit);
-if (document.readyState === 'complete') start(); else addEventListener('load', start);
+if (document.readyState === 'complete') start(); else { addEventListener('load', start); setTimeout(start, 3000); }   // the first screen comes first, but not for ever

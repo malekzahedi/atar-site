@@ -22,7 +22,7 @@ export default async function solution(sec) {
   const narrow = matchMedia('(max-width:820px)').matches, J = await fetch(DIR + 'walk.json').then(r => r.json());   // { n, ext, rest: [k0 … k4] }
   const [k0, k1, k2, k3, k4] = J.rest, talk = turns([head, ...says]);
   const shots = narrow ? [] : SHOTS.map(([f]) => { const m = new Image(); m.src = f.includes('/') ? f : SHOT + f; m.decode().then(() => { m.ok = true; P?.wake(); }, () => {}); return m; });
-  let P, seen = null, came = 0, kept = 0;
+  let P, seen = null, came = 0, kept = 0, shown; const first = new Promise(done => { shown = done; });
 
   // the timeline; how many screens of scrolling it gets is decided in the stylesheet
   const O = 1.85;                                                   // here the walkthrough begins; before it: the door and the headline
@@ -35,7 +35,8 @@ export default async function solution(sec) {
   const name = (d, i, ext) => `${DIR}${d}/${String(i).padStart(3, '0')}.${ext}`, slow = saver || /2g/.test(navigator.connection?.effectiveType || '');
   // where the scene rests, sharp screens get the picture once more with every stitch: large screens from x (2400 px), phones from l
   const more = slow || devicePixelRatio < 1.5 ? '' : set === 's' ? 'l' : J.fine ? 'x' : '';
-  const film = frames({ n: J.n, rest: J.rest, keep: set === 's' ? 26 : 20, url: (i, old) => name(set, i, old ? 'webp' : J.ext), fine: more && (i => name(more, i, J.ext)), ready: () => P?.wake() });
+  const film = frames({ n: J.n, rest: J.rest, keep: set === 's' ? 26 : 20, url: (i, old) => name(set, i, old ? 'webp' : J.ext), fine: more && (i => name(more, i, J.ext)), ready: () => { shown(); P?.wake(); } });
+  await first; if (sec.classList.contains('plain')) return;            // no picture, no scene: then the words stand alone
 
   // Three places for the picture, each as centre x, centre y and size: close up in the frame, beside the headline, and the walkthrough.
   // J.box says where things lie in the resting pictures, so words and garment never cross, whatever the window.

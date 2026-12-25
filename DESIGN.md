@@ -15,12 +15,16 @@ One crafted object carries each section. No section repeats the picture of anoth
 |---|---|---|
 | Hero | the garment on the table, checked in one quiet film | `scenes/hero.js` |
 | Problem | one hundred parcels, one number: 100, 1, 0, 4. The last four step out large, each with a fault one can name: hole, coffee ring, pulled thread, make-up | `scenes/problem.js`, `scenes/sprites.js` |
-| Market | a knitted square of 100 stitches, a scarf, a tape measure | `scenes/market.js` |
+| Conflict | two speech bubbles, each with its own icon and name, “Your customer” and “Your warehouse” | `index.html`, `scenes/problem.js` |
+| Market | a knitted square of 100 stitches, a paper calendar crossed out in red yarn, a scarf | `scenes/market.js` |
 | Solution | one garment in one take: handed over, inspected, agreed, shipped together | `scenes/solution.js` |
 | Staffed or self-service | two quiet pictures: the parcel shop’s counter with our tool, and the station (concept, marked “In development”) | HTML and CSS only |
-| Benefits | the coin, the customer's phone, the stack, the retailer's own window | `scenes/gain.js` |
+| Benefits | customer satisfaction with the customer's phone takes the first full row, the saving with the coin the second. Then come the two piles (48 A, 2 Not A) and the retailer's window | `scenes/gain.js` |
 | How it works | the counter app, playing by itself; a thread is sewn down the list of steps. Phones show the bare screens at nearly real size (`form: 'mini'`) | `scenes/how.js`, `player.js` |
 | Integration | three tags on one red thread | `scenes/join.js` |
+| Team | small portraits, with “The founders’ track record at Ganje.net” above the figures | `index.html`, `site.css` |
+
+The customer's phone says “This is how you handed it in.” A tick marks the line “The shop has the same record”.
 
 ## Rules
 
@@ -29,7 +33,7 @@ One crafted object carries each section. No section repeats the picture of anoth
 3. Say it once. One headline, one sentence, one number. No labels above headlines, no filler, sentence case everywhere.
 4. Move with a reason. Only what really becomes something else may turn into it. Nothing overshoots, pulses, glows or loops for decoration.
 5. One main action: "Book a discovery call".
-6. Truth. Nothing on a screen that the product cannot do. Every number has its source next to it.
+6. Truth. Nothing on a screen that the product cannot do. Every number has its source next to it. In Market the retailer is named only in the source link.
 
 ## Tokens
 
@@ -51,9 +55,9 @@ All of them are in `assets/css/ds.css`. Only drawn things (the parcel label, the
 - Words that take turns in one place change by time, not by scroll (`turns()` in `motion.js`): the old line goes, then the new one comes. So nobody ever stops at half-faded words.
 - One clock (`motion.js`) for the whole page. It only runs while something on screen moves.
 - Reduced motion: only the resting pictures, dissolving into each other. The app plays only when asked.
-- A picture of a number is always whole, on every screen: all 96 stitches and the 4 red ones of the scarf, all 16 days of the tape. On phones the tape then numbers every second day.
+- The whole calendar fits on every screen. `page()` in `scenes/market.js` draws it on `canvas[data-chart="days"]`, with twelve red yarn crosses and four single stitches for 12–16 days saved.
 - Words never lie on a garment. On phones the garment leaves the place first, then the words come.
-- No script, or a script that fails to load: every word and picture is still there, and every link (on phones in the footer, because the menu needs the script).
+- The words stay readable if a script or picture fails. `plain()` in `motion.js` restores plain text where a scene needs it, and the `run` guard keeps one scene's error from stopping the others. Problem, Solution and How it works have 10 seconds to get ready.
 - Very low windows (a page zoomed to 400 %) and very large text: no pinned scene, the same words stand one below the other.
 - Whatever moves by itself has a pause button or stops after one round.
 
@@ -61,7 +65,7 @@ All of them are in `assets/css/ds.css`. Only drawn things (the parcel label, the
 
 - The first screen says everything at once: headline in one line, the explanation, both buttons, then the sweater. While that main button is visible, the one in the navigation waits (`.nav.calm`), so there is one main action at a time.
 - Phones get their own arrangement, not a smaller one: the caption stands above the product, the garment fills the room between navigation and words, small pictures are loaded.
-- The navigation keeps the logo and the main button. The links are behind the menu button; the plate itself grows, nothing slides in from the side.
+- The navigation keeps the logo and the main button. The plate grows to show the menu links. The links stand open in the header after 4 seconds if the menu script is still missing, and at once with scripting off.
 - The counter app has three forms (`assets/product/app.js`): `tab` for a real tablet (also the films), `mid` with larger text for the window on this page, `pho` for a telephone.
 - Every scene keeps its final height before it is loaded (the reserved heights in `site.css`), so nothing moves under a finger, and a link into the page lands where it should. Safari does not correct such jumps by itself.
 
@@ -70,6 +74,7 @@ All of them are in `assets/css/ds.css`. Only drawn things (the parcel label, the
 Checked with keyboard, screen reader tree, 400 % zoom, large text, forced colours, reduced motion and Safari's engine.
 Words in the scroll scenes fade by opacity only, so a screen reader always finds all of them. Pictures of the product carry one description and are not controls.
 Text contrast is at least 4.5 : 1. Touch targets are at least 44 px. On phones the six steps of How it works are a bar of six parts above the product, and a finger can also push the product to the next step.
+On paper the words run in order, with still pictures in place of moving scenes (`assets/css/print.css`).
 
 ## Speed
 
@@ -94,6 +99,7 @@ Where the scene rests, the same picture lies on top once more in 2400 px (`walk/
 | `pack_faults.py` | the four garments that need work: coffee ring, hole, pulled thread, make-up |
 | `pack_flat.py` | the oat sweater of the product screens, front, back and close-ups, from the large picture of the same garment |
 | `pack_knit.py` | the knitted chart, cut into rows and stitches, and the scarf |
+| `pack_days.py` | the calendar and yarn cut-outs from `base.png`, `one.png`, `two.png` and `cal.json`, as `days` and `days-s` in `assets/img` (AVIF, WebP and JSON for each) |
 | `pack_products.py` | the garments of the product screens, all in the same place of their square |
 | `pack_video.py` | a film as AV1, HEVC and H.264. The ground keeps the exact colour of the page |
 | `pilot/` | the pilot overview: `pictures.py` cuts its pictures out of the renders, `make.mjs` prints `pilot.html` as `atar-pilot-overview.pdf` |
@@ -107,6 +113,7 @@ node _tools/serve.mjs            preview at http://127.0.0.1:4180/
 node _tools/shot.mjs ...         pictures at any size and position (usage in the file)
 node _tools/strip.mjs ...        contact sheet of a scroll scene
 node _tools/perf.mjs             loading and scrolling speed
+node _tools/robust.mjs           checks for no script, stalled scenes, broken films and other failures
 ```
 
 Nothing to install and nothing to build: what is in the folder is what is published.

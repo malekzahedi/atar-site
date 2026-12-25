@@ -1,29 +1,23 @@
-// Three facts, three things from a tailor's table: a knitted patch, a measuring tape, a scarf. One stitch is one item.
+// Three facts, three things made by hand: a knitted patch, a calendar crossed out in yarn, a scarf. One stitch is one item, or one day.
 import { clamp, lerp, map, glide, settle, put, $, $$, scene, wake, calm } from '../motion.js';
 import { fit, bmp } from '../canvas.js';
 
 const IMG = new URL('../../img/', import.meta.url).href, art = n => bmp(IMG + n + '.avif').catch(() => bmp(IMG + n + '.webp'));
 
-// ---- the measuring tape: one box per day. Red is the time saved, measured from the start: twelve days for certain, up to sixteen in a lighter weave ----
-function tape(g, W, H, k, gut) {                      // k: 0 outside on the right, 1 pulled in so far that the red days can be seen
-  // the whole length is always in the window; on phones the boxes are narrow, and every second one carries its number
-  const u = (W - 2 * gut) / 16.9, step = u < 36 ? 2 : 1, h = Math.min(H * .8, u * 3.5), y = H * .06, x0 = lerp(W * 1.02, gut, k), d = i => x0 + u * i, L = Math.max(W * 1.6, u * 26);
-  g.save(); g.shadowColor = 'rgba(2,10,7,.55)'; g.shadowBlur = h * .16; g.shadowOffsetY = h * .1; g.fillStyle = '#EFEEE5'; g.beginPath(); g.roundRect(x0, y, L, h, 5); g.fill(); g.restore();
-  g.save(); g.beginPath(); g.roundRect(x0, y, L, h, 5); g.clip();
-  g.fillStyle = '#D4401F'; g.fillRect(x0, y, u * 12, h); g.save(); g.beginPath(); g.rect(d(12), y, u * 4, h); g.clip(); g.fillStyle = '#F4C3B6'; g.fillRect(d(12), y, u * 4, h);
-  g.strokeStyle = 'rgba(212,64,31,.5)'; g.lineWidth = Math.max(2.5, u * .05); g.beginPath(); for (let v = d(12) - h; v < d(16); v += u * .2) { g.moveTo(v, y + h); g.lineTo(v + h, y); } g.stroke(); g.restore();
-  // woven surface
-  g.globalAlpha = .05; g.strokeStyle = '#000'; g.lineWidth = 1; g.beginPath(); for (let v = y + 1.5; v < y + h; v += 3) { g.moveTo(Math.max(0, x0), v); g.lineTo(W, v); } g.stroke(); g.globalAlpha = 1;
-  const last = Math.ceil((W - x0) / u) + 1;
-  for (let i = 0; i <= last; i++) for (let q = 0; q < 4; q += step) { const v = i + q / 4, x = d(v); if (x < -4 || x > W + 4) continue; const l = q === 0 ? h * .3 : q === 2 ? h * .2 : h * .12; g.fillStyle = v < 12 ? 'rgba(255,255,255,.92)' : v < 16 ? '#8A2510' : '#17231D'; const w = q === 0 ? 2.4 : 1.5; g.fillRect(x - w / 2, y + 6, w, l); g.fillRect(x - w / 2, y + h - 6 - l * .55, w, l * .55); }
-  g.textAlign = 'center'; g.textBaseline = 'middle'; if ('fontStretch' in g) g.fontStretch = 'semi-condensed'; g.font = `600 ${(Math.min(u * (step > 1 ? .92 : .56), h * .42)).toFixed(1)}px "Instrument Sans"`;
-  for (let i = step; i <= last; i += step) { const x = d(i) - u / 2; if (x < -u || x > W + u) continue; g.fillStyle = i <= 12 ? '#fff' : i <= 16 ? '#7A1F0C' : '#17231D'; g.fillText(i, x, y + h * .6); }
-  // edges and the soft curve of the ribbon
-  const c = g.createLinearGradient(0, y, 0, y + h); c.addColorStop(0, 'rgba(0,0,0,.2)'); c.addColorStop(.09, 'rgba(255,255,255,.2)'); c.addColorStop(.34, 'rgba(255,255,255,.12)'); c.addColorStop(.72, 'rgba(0,0,0,.02)'); c.addColorStop(1, 'rgba(0,0,0,.24)'); g.fillStyle = c; g.fillRect(x0, y, L, h);
-  // metal end
-  const m = g.createLinearGradient(0, y, 0, y + h); m.addColorStop(0, '#8F9693'); m.addColorStop(.12, '#F1F4F2'); m.addColorStop(.3, '#C3CAC6'); m.addColorStop(.62, '#9BA39F'); m.addColorStop(.8, '#D6DBD8'); m.addColorStop(1, '#6E7673'); g.fillStyle = m; g.fillRect(x0 - 2, y, u * .3, h); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0 + u * .3 - 2, y, 1.5, h);
-  g.fillStyle = 'rgba(15,26,21,.5)'; g.beginPath(); g.arc(x0 + u * .14, y + h / 2, u * .045, 0, 7); g.fill();
-  g.restore();
+// ---- the calendar: a page of four weeks, crossed out day by day in red yarn. Twelve full crosses are the days saved for certain, four single
+// stitches the days up to sixteen. The page and every strand are pictures (_tools/pack_days.py); a strand grows along its own direction ----
+function page(g, im, J, n, W, H) {                    // n: strands sewn so far, 28 are all of them
+  const k = Math.min(W / J.w, H / J.h), x0 = (W - J.w * k) / 2, y0 = (H - J.h * k) / 2; let i = 0;
+  g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, J.w, J.h, x0, y0, J.w * k, J.h * k);
+  for (const { at: [x, y, w, h], s } of J.days) for (const [u, v, ax, ay, bx, by] of s) {
+    const e = glide(clamp(n - i++)); if (!e) continue;
+    g.save();
+    if (e < 1) {                                      // only the part of the strand that is already through
+      const d = Math.hypot(bx - ax, by - ay), c = (bx - ax) / d, q = (by - ay) / d, l = d * e, r = w + h; g.beginPath();
+      [[-r, -r], [l, -r], [l, r], [-r, r]].forEach(([p, o], j) => g[j ? 'lineTo' : 'moveTo'](x0 + (ax + c * p - q * o) * k, y0 + (ay + q * p + c * o) * k)); g.clip();
+    }
+    g.drawImage(im, u, v, w, h, x0 + x * k, y0 + y * k, w * k, h * k); g.restore();
+  }
 }
 
 export default async function market(sec) {
@@ -32,11 +26,18 @@ export default async function market(sec) {
   // each chart follows the scroll while its fact passes through the screen
   const follow = (el, a, b, draw) => {
     let top = 0, h = 0; const m = { x: 0 }, measure = () => { const r = el.getBoundingClientRect(); top = r.top + scrollY; h = r.height; m.size = true; };
-    const s = scene({ el, frame(now, dt) { const want = calm.matches ? 1 : map(scrollY + innerHeight, top + innerHeight * a, top + h + innerHeight * b), d = want - m.x; m.x += d * (1 - Math.exp(-dt * 11)); if (Math.abs(d) < .0005) m.x = want; draw(m.x, el.clientWidth, el.clientHeight); return m.x !== want; } });
+    const s = scene({ el, frame(now, dt) { const want = calm.matches ? 1 : map(scrollY + innerHeight, top + innerHeight * a, top + h + innerHeight * b), d = want - m.x; m.x += d * (1 - Math.exp(-dt * 11)); if (Math.abs(d) < .0005) m.x = want; const more = draw(m.x, el.clientWidth, el.clientHeight, dt); return m.x !== want || more === true; } });
     measure(); new ResizeObserver(() => { measure(); wake(s); }).observe(sec); addEventListener('scroll', () => { if (s.on) wake(s); }, { passive: true }); wake(s); return s;
   };
-  const gut = () => { const w = document.documentElement.clientWidth; return Math.max(clamp(w * .046, 20, 80), (w - 1640) / 2); };   // where the words begin
-  follow(cv.tape.parentElement, .04, phone() ? .36 : .22, (p, W, H) => { const [g] = fit(cv.tape, W, H); g.clearRect(0, 0, W, H); tape(g, W, H, glide(p), gut()); });
+  const days = phone() ? 'days-s' : 'days';
+  Promise.all([art(days), fetch(IMG + days + '.json').then(r => r.json())]).then(([im, J]) => {
+    const all = J.days.reduce((n, d) => n + d.s.length, 0); let n = 0;
+    // the scroll says how far, the hand sews: it always finishes a strand, so wherever the reader stops, no thread hangs in the air
+    follow(cv.days.parentElement, .3, phone() ? .12 : .02, (p, W, H, dt) => {
+      const [g] = fit(cv.days, W, H), want = Math.round(p * all), d = want - n, step = dt * Math.max(11, Math.abs(d) * 5); n = Math.abs(d) <= step || calm.matches ? want : n + Math.sign(d) * step;
+      g.clearRect(0, 0, W, H); page(g, im, J, n, W, H); return n !== want;
+    });
+  }).catch(() => {});
 
   // The knitted charts are pictures of real stitches, cut row by row along the edge of the yarn (_tools/pack_knit.py).
   // The square is knitted stitch by stitch, back and forth like by hand, from the bottom up; then every fifth stitch turns red.

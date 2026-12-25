@@ -39,7 +39,7 @@ export function panelHTML(it, photo) {
     <div class="bs"><div data-b="match">${row('Size', it.size)}${row('Code', it.code, 1)}${row('Colour', it.colour)}</div>
       <div data-b="insp">${['Front', 'Back', 'Cuffs', 'Seams'].map(z => row(z, '')).join('')}</div>
       <div data-b="flag"><div class="crop"><img alt="" src="${photo.stain}"></div></div>
-      <div data-b="record"><div class="who"><span class="av">${icon.shop()}</span><span><b>Parcel shop</b><small>Checked and photographed</small></span>${CK}</div><div class="who"><span class="av">${icon.person()}</span><span><b>Customer</b><small>Agreed on the phone</small></span>${CK}</div></div></div></div>
+      <div data-b="record"><div class="who"><span class="av">${icon.shop()}</span><span><b>Parcel shop</b><small>Checked and photographed</small></span>${CK}</div><div class="who"><span class="av">${icon.person()}</span><span><b>Customer</b><small>Has the same record</small></span>${CK}</div></div></div></div>
     <div class="ac"><button class="pb" type="button" tabindex="-1"></button><button class="pb q2" type="button" tabindex="-1"></button></div></div>`;
 }
 

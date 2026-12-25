@@ -16,7 +16,12 @@ export async function bmp(url, o) {
 // small repeatable random numbers
 export const rand = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-export function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+// add: one more shape in the same path. Browsers before 2023 have no roundRect
+export function rrect(g, x, y, w, h, r, add) {
+  if (!add) g.beginPath();
+  if (g.roundRect) return g.roundRect(x, y, w, h, r);
+  r = Math.max(0, Math.min(r, w / 2, h / 2)); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
 
 // a twisted cord along a list of points [[x, y], …]
 export function cord(g, pts, w = 6, { a = 1, dark = '#9E2A10', mid = '#D4401F', light = '#F08A6B', shadow = .28 } = {}) {

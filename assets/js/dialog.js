@@ -60,7 +60,7 @@ const build = {
     return d;
   },
   film() {
-    const d = shell('film', 'The Atar film', `<video controls playsinline preload="none" poster="assets/film/atar-film.webp"><source src="assets/film/atar-film-720.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/film/atar-film.vtt"></video><p hidden role="status">The film can’t be played here. <a href="assets/film/atar-film-720.mp4">Open the file</a></p>`), v = $('video', d);
+    const d = shell('film', 'The Atar film', `<video controls playsinline preload="none" poster="assets/film/atar-film.webp"><source src="assets/film/atar-film-1080.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/film/atar-film.vtt"></video><p hidden role="status">The film can’t be played here. <a href="assets/film/atar-film-1080.mp4">Open the file</a></p>`), v = $('video', d);
     let timer;
     const stop = () => { clearTimeout(timer); timer = null; };
     const fail = () => { stop(); d.classList.add('bad'); $('p', d).hidden = false; };

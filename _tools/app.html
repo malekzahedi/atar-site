@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../assets/css/ds.css"><link rel="stylesheet" href="../assets/product/product.css"><style>body{display:flex;flex-wrap:wrap;gap:18px;padding:18px}</style><body>
+<script type="module">
+import { counterApp, run } from '../assets/product/app.js';
+const q=new URLSearchParams(location.search),I='../assets/product/img/',photo={front:I+'oat.webp',back:I+'back.webp',label:I+'label.webp',cuffs:I+'cuff.webp',seams:I+'seam.webp',stain:I+'stain.webp'};
+await document.fonts.load('600 40px "Instrument Sans"');await document.fonts.ready;
+for(const t of (q.get('t')||'0').split(',').map(Number)){const a=counterApp(document.body,{photo,form:q.get('form')||'tab'});a.el.style.setProperty('--z',q.get('z')||.44);a.pan.measure();a.draw(run(t,{grade:q.get('g')||'A'}));}
+</script>

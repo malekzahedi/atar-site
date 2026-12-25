@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Atar pilot overview</title>
+<!-- Two A4 pages. node _tools/pilot/make.mjs prints them to atar-pilot-overview.pdf. Pictures: pictures.py. Words and figures follow the brief and the first overview (Atar.pdf). -->
+<link rel="stylesheet" href="../../assets/css/ds.css">
+<style>
+@page{size:210mm 297mm;margin:0}
+html{font-size:10pt}body{background:#fff;font-size:10.2pt;line-height:1.42;letter-spacing:-.004em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:297mm;padding:13mm 14mm 0;overflow:hidden;break-after:page;background:var(--day)}
+.top{display:flex;justify-content:space-between;align-items:center;height:9mm}.logo{display:flex;align-items:center;gap:2.2mm;font-size:15pt;font-weight:600;letter-spacing:-.03em}.logo img{height:6.6mm;width:auto}.top>span{color:var(--ink-2)}
+h1{margin-top:8mm;font-size:37pt;line-height:.96;letter-spacing:-.047em;font-weight:600}h2{font-size:22pt;line-height:1.02;letter-spacing:-.036em;font-weight:600}h3{font-size:12.4pt;line-height:1.16;letter-spacing:-.02em;font-weight:600}
+.lede{margin-top:3.6mm;font-size:12.4pt;line-height:1.38;color:var(--ink-2);max-width:150mm}
+.band{margin:0 -5mm;border-radius:6mm;padding:5mm 5mm 4.6mm}.today{margin-top:6.4mm;background:#123327;color:var(--chalk)}.atar{margin-top:3mm;background:#fff}
+.band h2{font-size:16pt;margin-bottom:3.2mm}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:4.6mm}.three img{width:100%;border-radius:3.4mm}.today .three img{border-radius:0;margin:-3mm 0 -1mm}.three b{display:block;margin-top:2.4mm;font-weight:600;font-size:10.8pt}.three p{color:var(--ink-2)}.today p{color:var(--chalk-2)}
+.flag{display:grid;grid-template-columns:61mm 1fr 46mm;gap:6mm;margin-top:6.4mm;align-items:center}
+.pic{position:relative;border-radius:4.4mm;overflow:hidden;height:43mm}.pic img{width:100%;height:100%;object-fit:cover}.pic i{position:absolute;left:21%;top:9%;width:61%;height:84%;border:.6mm solid #fff;border-radius:7mm;}
+.card{background:#fff;border-radius:4.4mm;padding:4mm 4.6mm 3.4mm;}.card h3{font-size:14pt}.card p{color:var(--ink-2);margin:.8mm 0 3mm;font-size:9.4pt}.key{display:grid;place-items:center;height:9.4mm;border-radius:2.8mm;font-weight:600;font-size:10pt}.key.r{background:var(--thread);color:#fff}.key.q{margin-top:1.4mm;background:var(--day)}
+.flag h2{font-size:17pt;grid-column:1/-1;margin-bottom:-2.4mm}.gr{display:grid;gap:4mm}.gr div{display:grid;gap:.8mm}.g{justify-self:start;font-size:17pt;font-weight:600;letter-spacing:-.04em;line-height:1;padding:1.5mm 3mm 1.6mm;border-radius:2.4mm;background:var(--pass);color:#fff}.g.n{background:var(--thread)}.gr p{color:var(--ink-2)}.gr b{font-weight:600;font-size:10.8pt;margin-top:1mm}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7.6mm;display:flex;justify-content:space-between;color:var(--ink-2);font-size:9.4pt}.foot a{color:inherit;text-decoration:none}
+.save{display:grid;grid-template-columns:90mm 1fr;gap:12mm;align-items:center;margin-top:7mm}.save img{width:92mm;max-width:none}.save h2{font-size:24pt}.save p{margin-top:3mm;color:var(--ink-2);font-size:11pt}.save small{display:block;margin-top:3mm;font-size:9.2pt;color:var(--ink-2)}
+.start{background:#fff;margin-top:7mm;padding:6mm 5mm 5.4mm}.start h2{font-size:20pt}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:5mm;position:relative}.steps::before{content:"";position:absolute;left:0;right:0;top:0;border-top:.55mm dashed var(--thread)}.steps li{padding-top:4.4mm}.steps h3{margin-bottom:1.4mm}.steps p{color:var(--ink-2)}
+.next{display:grid;grid-template-columns:52mm 1fr;gap:7mm;align-items:center;margin-top:5mm}.next img{height:63mm;width:auto}.next p{margin-top:3mm;color:var(--ink-2);max-width:98mm;font-size:11pt}.next .dev{display:inline-block;margin:0 0 3mm;padding:1mm 2.6mm;border-radius:2mm;background:#fff;color:var(--ink);font-size:9.4pt;font-weight:600}
+.end{position:absolute;left:9mm;right:9mm;bottom:15mm;border-radius:6mm;background:var(--deep);color:var(--chalk);padding:5.6mm 6mm;display:flex;justify-content:space-between;align-items:center}.end h2{font-size:24pt}.end p{margin-top:1.8mm;color:var(--chalk-2);max-width:92mm}.end a{color:var(--ink);background:var(--chalk);text-decoration:none;font-weight:600;border-radius:3.4mm;padding:3.6mm 5mm;white-space:nowrap}
+</style></head><body>
+<section class="page">
+  <div class="top"><span class="logo" style="color:var(--ink)"><img src="../../assets/img/mark.svg" alt="">Atar</span><span>Pilot overview</span></div>
+  <h1>Inspect returns at drop-off.</h1>
+  <p class="lede">At the parcel shop, staff use Atar’s AI to check each garment as the customer hands it over, before any refund is issued.</p>
+  <div class="band today"><h2>Today</h2><div class="three">
+    <div><img src="today-1.jpg" alt=""><b>Drop-off</b><p>Staff scan a sealed parcel.</p></div>
+    <div><img src="today-2.jpg" alt=""><b>Shipping</b><p>Each return ships separately.</p></div>
+    <div><img src="today-3.jpg" alt=""><b>Warehouse</b><p>Staff open each parcel and inspect the item.</p></div></div></div>
+  <div class="band atar"><h2>With Atar</h2><div class="three">
+    <div><img src="atar-1.jpg" alt=""><b>Drop-off</b><p>Staff use AI to inspect the item at the counter.</p></div>
+    <div><img src="atar-2.jpg" alt=""><b>Shipping</b><p>Returns ship together, in cartons by grade.</p></div>
+    <div><img src="atar-3.jpg" alt=""><b>Back on sale</b><p>Eligible items skip a second inspection and go back on sale.</p></div></div></div>
+  <div class="flag"><h2>AI flags a possible stain. Staff decide.</h2>
+    <div class="pic"><img src="stain.jpg" alt=""><i></i></div>
+    <div class="card"><h3>Is this a stain?</h3><p>Coffee stain, left sleeve. Example.</p><span class="key r">Yes, a stain</span><span class="key q">No, it’s fine</span></div>
+    <div class="gr"><div><span class="g">A</span><b>Ready to sell</b><p>Goes straight back on sale.</p></div><div><span class="g n">Not A</span><b>Needs a closer look</b><p>Your team decides what happens&nbsp;next.</p></div></div></div>
+  <div class="foot"><a href="https://atarrobotics.com/">atarrobotics.com</a><span>1 of 2</span></div>
+</section>
+<section class="page">
+  <div class="top"><span class="logo" style="color:var(--ink)"><img src="../../assets/img/mark.svg" alt="">Atar</span><span>Pilot overview</span></div>
+  <h1>What could you save?</h1>
+  <div class="save"><div><img src="two-euro.jpg" alt="€2"></div><div><h2>€2 less per returned&nbsp;item</h2><p>For return shipping and warehouse processing.</p><small>Atar estimate. A pilot tests it against your actual costs.</small></div></div>
+  <div class="band start"><h2>Start with one parcel shop</h2><ol class="steps">
+    <li><h3>1. Agree</h3><p>Together we choose the garments and set the inspection criteria.</p></li>
+    <li><h3>2. Inspect</h3><p>Staff check the returns at the counter. Every check leaves a record with photos.</p></li>
+    <li><h3>3. Compare</h3><p>Cost per item against your current process: shipping, staff time at the shop, warehouse handling and Atar fees. And the time to restock.</p></li></ol></div>
+  <div class="next"><img src="station.jpg" alt=""><div><span class="dev">In development</span><h2>Next: self-service returns</h2><p>Customers scan their return and use the station’s cameras and AI guidance to inspect the item themselves. Eligible returns qualify for an instant refund at drop-off. Staff review any uncertain cases.</p></div></div>
+  <div class="end"><div><h2>Look first.</h2><p>A short introductory call is enough to see whether a pilot makes sense for you.</p></div><a href="mailto:parham@atarrobotics.com?subject=Atar%20discovery%20call">parham@atarrobotics.com</a></div>
+  <div class="foot"><a href="https://atarrobotics.com/">atarrobotics.com</a><span>2 of 2</span></div>
+</section></body></html>

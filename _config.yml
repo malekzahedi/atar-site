@@ -1,0 +1,6 @@
+exclude:
+  - redesign.md
+  - DESIGN.md
+  - README.md
+  - kit.html
+  - integrations

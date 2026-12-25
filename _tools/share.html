@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Share picture</title>
+<!-- The picture that messengers and LinkedIn show for a link, 1200 x 630. Make it with:
+     node _tools/shot.mjs --path /_tools/share.html --size 1200x630 --wait 900 --out /tmp/share    then copy the jpg to assets/img/share.jpg -->
+<link rel="stylesheet" href="../assets/css/ds.css">
+<style>
+body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:var(--day)}
+.pic{position:absolute;right:-58px;top:50%;width:850px;height:850px;transform:translateY(-52%)}
+.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:38px;letter-spacing:-.03em}.brand img{width:44px;height:44px}
+h1{position:absolute;left:58px;bottom:142px;font-weight:600;font-size:138px;line-height:.86;letter-spacing:-.062em}
+p{position:absolute;left:64px;bottom:60px;width:480px;font-size:27px;line-height:1.32;letter-spacing:-.015em;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<img class="pic" src="../assets/img/walk/l/111.avif" alt="">
+<div class="brand"><img src="../assets/img/mark.svg" alt="">Atar</div>
+<h1>Look<br>first.</h1>
+<p>Fashion returns, inspected where they are handed in.</p>
+</body>
+</html>

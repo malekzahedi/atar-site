@@ -1,0 +1,71 @@
+/* Atar design system. DESIGN.md explains it, kit.html shows it. Tokens first, then the few parts everything is made of. */
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Atar Fallback";src:local("Arial"),local("Helvetica Neue"),local("Roboto");size-adjust:101.4%;ascent-override:95.7%;descent-override:24.7%;line-gap-override:0%}
+:root{
+  /* ground and ink */
+  --day:#F1F3F2;--white:#FFFFFF;--shade:#E6EAE8;--line:#D8DEDB;--ink:#0F1A15;--ink-2:#55605B;--ink-3:#616B66;
+  /* brand */
+  --forest:#10382B;--forest-2:#1A4C3B;--deep:#0B241B;--deep-2:#123327;--chalk:#F3F6F4;--chalk-2:#A9BAB2;--chalk-line:rgba(243,246,244,.16);
+  /* two signals: good to go, look here */
+  --pass:#12805C;--pass-ink:#0C6447;--pass-tint:#DFF1E8;--thread:#D4401F;--thread-ink:#B23113;--thread-tint:#FBE6DF;
+  /* type */
+  --sans:"Instrument Sans","Atar Fallback",system-ui,sans-serif;
+  --fs-mega:clamp(4.5rem,14.6vw,15.5rem);--fs-h1:clamp(2.5rem,6.1vw,6.5rem);--fs-h2:clamp(2.125rem,4.5vw,4.75rem);--fs-h3:clamp(1.4375rem,2vw,2rem);--fs-lede:clamp(1.125rem,1.42vw,1.4375rem);--fs-body:clamp(1.0625rem,.72rem + .38vw,1.25rem);--fs-small:.9375rem;
+  /* measure */
+  --gut:clamp(20px,4.6vw,80px);--shell:1640px;--edge:max(var(--gut),(100% - var(--shell))/2);
+  --r-s:10px;--r-m:16px;--r-l:28px;--r-xl:40px;
+  /* motion: nothing overshoots, nothing pulses */
+  --settle:cubic-bezier(.32,.72,0,1);--ease:cubic-bezier(.2,.7,.2,1);--inout:cubic-bezier(.65,0,.35,1);
+  --t-touch:90ms;--t-micro:180ms;--t-panel:340ms;--t-morph:560ms;
+  --float:0 1px 1px rgba(15,26,21,.05),0 12px 28px -10px rgba(15,26,21,.16),0 40px 80px -24px rgba(15,26,21,.22);
+  color-scheme:light;
+}
+@supports (corner-shape:squircle){.sq,.btn,.look,.plate{corner-shape:squircle}}
+/* from page to page, and for jumps inside a page: the old picture dissolves into the new one, the navigation stays */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:240ms;animation-timing-function:var(--ease)}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-synthesis:none}
+/* portrait tablets: one column like a phone, but the type may use the width */
+@media (min-width:600px) and (max-width:820px) and (min-height:521px){:root{--fs-h1:clamp(2.75rem,8.4vw,4.5rem);--fs-h2:clamp(2.5rem,6.4vw,3.375rem);--fs-h3:clamp(1.5rem,3vw,1.75rem);--fs-lede:clamp(1.1875rem,2.5vw,1.3125rem)}}
+body{margin:0;background:var(--day);color:var(--ink);font:400 var(--fs-body)/1.5 var(--sans);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+img,svg,video,canvas,picture{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:inherit}[hidden]{display:none!important}
+.mega,.h1,.h2,.h3{font-weight:600;text-wrap:balance}
+.mega{font-size:var(--fs-mega);line-height:.84;letter-spacing:-.038em}.mega span{letter-spacing:-.014em}
+.h1{font-size:var(--fs-h1);line-height:.97;letter-spacing:-.047em}
+.h2{font-size:var(--fs-h2);line-height:1;letter-spacing:-.042em}
+.h3{font-size:var(--fs-h3);line-height:1.14;letter-spacing:-.026em}
+.lede{font-size:var(--fs-lede);line-height:1.44;letter-spacing:-.013em;color:var(--ink-2);text-wrap:pretty}
+.small{font-size:var(--fs-small);line-height:1.45;letter-spacing:0;color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shell{width:min(var(--shell),100% - 2*var(--gut));margin-inline:auto}
+main [tabindex="-1"]:focus{outline:none}
+.dark{--stitch:#F3876C;background:var(--deep);color:var(--chalk);--ink-2:var(--chalk-2);--line:var(--chalk-line);color-scheme:dark}
+
+/* the running stitch: what every control wears under the hand and in keyboard focus (js/stitch.js draws it; this is the plain form) */
+:focus-visible{outline:2px dashed var(--stitch,var(--thread));outline-offset:3px}
+.btn{--h:52px;--bg:var(--forest);--fg:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 calc(var(--h)*.5);border:0;border-radius:calc(var(--h)*.32);background:var(--bg);color:var(--fg);font-weight:600;font-size:1.0625rem;letter-spacing:-.014em;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--t-micro) var(--ease),transform var(--t-micro) var(--settle);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn:active{transform:scale(.975);transition-duration:var(--t-touch)}
+.btn svg.st{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.btn svg.st rect{fill:none;stroke:var(--stitch-c,rgba(255,255,255,.62));stroke-width:1.5;stroke-linecap:round;stroke-dasharray:5.2 4.6}
+.btn svg.st mask rect{stroke:#fff;stroke-width:4;stroke-linecap:butt;stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset var(--t-morph) var(--settle)}
+.btn:focus-visible svg.st mask rect{stroke-dashoffset:0}
+@media (hover:hover){.btn:hover{background:var(--bg-h,var(--forest-2))}.btn:hover svg.st mask rect{stroke-dashoffset:0}}
+.btn:focus-visible{outline-offset:4px}
+.btn.quiet{--bg:rgba(15,26,21,.065);--bg-h:rgba(15,26,21,.1);--fg:var(--ink);--stitch-c:rgba(15,26,21,.42)}
+.dark .btn,.btn.on-dark{--bg:var(--chalk);--bg-h:#fff;--fg:var(--ink);--stitch-c:rgba(15,26,21,.42)}
+.dark .btn.quiet,.btn.quiet.on-dark{--bg:rgba(243,246,244,.12);--bg-h:rgba(243,246,244,.18);--fg:var(--chalk);--stitch-c:rgba(243,246,244,.5)}
+.btn.s{--h:44px;font-size:0.9688rem}
+.link{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);transition:text-decoration-color var(--t-micro) var(--ease)}
+@media (hover:hover){.link:hover{text-decoration-color:currentColor}}
+
+/* a tag: things that are printed on garment tags (codes, sizes, grades) use the narrow width */
+.tag{display:inline-flex;align-items:center;gap:.5em;height:2.05em;padding:0 .72em;border-radius:.52em;font-stretch:80%;font-weight:600;font-size:0.9375rem;letter-spacing:.004em;line-height:1;white-space:nowrap;background:#fff;color:var(--ink)}
+.tag.a{background:var(--pass);color:#fff}.tag.n{background:var(--thread);color:#fff}
+.tag.a.soft{background:var(--pass-tint);color:var(--pass-ink)}.tag.n.soft{background:var(--thread-tint);color:var(--thread-ink)}
+/* the look frame: wherever Atar looks, there is this rounded square */
+.look{position:absolute;border-radius:26%;box-shadow:inset 0 0 0 var(--lw,3px) var(--lc,#fff)}
+.nb{white-space:nowrap}

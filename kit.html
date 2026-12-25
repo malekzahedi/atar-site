@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Atar design system</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+<link rel="stylesheet" href="assets/css/ds.css"><link rel="stylesheet" href="assets/product/product.css">
+<!-- The living design system: every part on this page is the real one, loaded from the files the site and the films use.
+     Open it with: node _tools/serve.mjs, then http://127.0.0.1:4180/kit.html. It is not published (_config.yml). -->
+<style>
+.top{padding:clamp(80px,11vw,170px) 0 clamp(60px,8vw,120px)}.top .lede{max-width:34em;margin-top:28px}
+.sec{border-top:1px solid var(--line);padding:clamp(48px,6vw,96px) 0;display:grid;grid-template-columns:minmax(180px,1fr) 4fr;gap:40px clamp(32px,5vw,90px)}
+.sec>h2{font-weight:600;font-size:clamp(24px,2.1vw,34px);line-height:1.1;letter-spacing:-.03em;position:sticky;top:32px;align-self:start}
+.note{margin-top:14px;font-size:16px;color:var(--ink-2);max-width:34em;text-wrap:pretty}
+.pal{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}.sw{grid-column:span 3;min-height:190px;padding:18px 20px;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:1.35}
+@supports (corner-shape:squircle){.sw,.sq2{corner-shape:squircle}.sw{border-radius:40px}}
+.sw b{font-weight:600;font-size:18px;letter-spacing:-.015em}.sw.w6{grid-column:span 6;min-height:250px}.sw.w4{grid-column:span 4}.sw span{opacity:.82}
+.ty{display:grid;gap:34px}.ty>div{display:grid;gap:8px}.ty small{font-size:14px;color:var(--ink-2)}
+.line{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.pad{padding:44px;border-radius:32px;background:var(--white)}.pad.dk{background:var(--forest)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ic{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}.ic div{display:grid;place-items:center;gap:12px;padding:24px 6px 16px;border-radius:20px;background:var(--white);font-size:13px;color:var(--ink-2)}.ic svg{font-size:30px;color:var(--ink)}
+.mo{display:grid;gap:10px}.mo button{all:unset;cursor:pointer;display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding:20px 26px;border-radius:24px;background:var(--white)}.mo button:focus-visible{outline:2px dashed var(--thread);outline-offset:3px}
+.mo b{font-weight:600;letter-spacing:-.015em}.mo small{display:block;color:var(--ink-2);font-size:14px}.mo .tr{height:44px;position:relative}.mo .tr i{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:13px;background:var(--forest)}
+.stage{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}
+.lkx{position:relative;width:230px;height:230px;border-radius:28px;overflow:hidden;background:#D9D2C6}.lkx img{width:150%;max-width:none;margin:-8% 0 0 -26%}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px 48px}.rules li b{display:block;font-weight:600;font-size:20px;letter-spacing:-.022em}.rules li span{display:block;margin-top:6px;color:var(--ink-2);text-wrap:pretty}
+table{border-collapse:collapse;width:100%;font-size:16px}td{padding:13px 18px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;white-space:nowrap}tr:first-child td{border-top:0}
+@media (max-width:820px){.sec{grid-template-columns:1fr}.sec>h2{position:static}.sw,.sw.w4{grid-column:span 6}.sw.w6{grid-column:span 12}.two{grid-template-columns:1fr}.mo button{grid-template-columns:1fr}.pad{padding:28px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><h1 class="h1">One system for the site, the films and the product.</h1><p class="lede">Daylight, ink and one deep green. Two signals: good to go, and look here. Everything Atar shows is a real garment, a real parcel or the real screen.</p></header>
+
+  <section class="sec"><h2>Rules</h2><ul class="rules" id="rules"></ul></section>
+  <section class="sec"><h2>Colour</h2><div><div class="pal" id="pal"></div><p class="note">Thread red never decorates. When it appears, there is something to look at: a stain, a cost, the garment that is not grade A.</p></div></section>
+  <section class="sec"><h2>Type</h2><div class="ty">
+    <div><span class="mega" style="font-size:min(14.6vw,190px)">Look first.</span><small>Mega, 600, line 0.84, spacing -6.2 %. Once per page.</small></div>
+    <div><span class="h1">Better returns start before the warehouse.</span><small>Headline 1, 40 to 104 px, line 0.97</small></div>
+    <div><span class="h2">What it does for your business.</span><small>Headline 2, 34 to 76 px, line 1.0</small></div>
+    <div><span class="h3">Known before it arrives</span><small>Headline 3, 23 to 32 px, line 1.14</small></div>
+    <div><span class="lede" style="max-width:36em">Know the condition of every item before it reaches your warehouse, and plan to sell it faster.</span><small>Lede, 18 to 23 px. Text is 17 px, small print 14 px, never smaller.</small></div>
+    <div><span class="line"><span class="tag">RET-1042</span><span class="tag">M</span><span class="tag a">A</span><span class="tag n">Not A</span><span class="tag a soft">A</span><span class="tag n soft">Not A</span></span><small>The narrow width is only for what is printed on a tag: codes, sizes, grades.</small></div>
+    <p class="note">Instrument Sans, one file of 30 KB for all weights and widths. Sentence case everywhere. No capitals for labels, no thin weights, no second typeface.</p></div></section>
+  <section class="sec"><h2>Layout</h2><div><table>
+    <tr><td>One edge</td><td>Every section starts at the same line: 20 px from the side on a phone, up to 80 px on a laptop. Text and pictures use 1640 px at most, scroll scenes 1800 px.</td></tr>
+    <tr><td>Air</td><td>About 16 % of the window height above a headline. Nothing is boxed in: no cards, no dividers between sections.</td></tr>
+    <tr><td>Scenes</td><td>One object per section. Every step rests for at least one flick of the trackpad. The same scroll position always shows the same picture, forwards and backwards.</td></tr>
+    <tr><td>Small windows</td><td>Phones get their own arrangement, not a smaller one. In very low windows, and for visitors with very large text, the scenes become plain sections with the same words.</td></tr>
+    <tr><td>Reach</td><td>Touch targets are 44 px or more, text has a contrast of at least 4.5 to 1, all sizes follow the visitor’s own text size.</td></tr>
+  </table></div></section>
+  <section class="sec"><h2>Controls</h2><div><div class="two"><div class="pad line"><a class="btn" href="#">Book a discovery call</a><a class="btn quiet" href="#">Download pilot overview</a></div><div class="pad dk dark line"><a class="btn" href="#">Book a discovery call</a><a class="btn quiet" href="#">Download pilot overview</a></div></div><p class="note">A running stitch sews itself around a button when the hand or the keyboard focus arrives. One main button per view. No arrows, no gradients, no glow. Smallest touch target 44 px.</p></div></section>
+  <section class="sec"><h2>The look frame</h2><div><div class="line" style="gap:14px" id="looks"></div><p class="note">Wherever Atar looks, there is this rounded square. White while it looks, thread red when it found something. Corner radius 24 % of its side. It moves from place to place in one glide and never blinks.</p></div></section>
+  <section class="sec"><h2>Icons</h2><div><div class="ic" id="ic"></div><p class="note">24 px grid, 1.8 px line, round ends, no fills except play and pause. An icon always stands next to its word.</p></div></section>
+  <section class="sec"><h2>Motion</h2><div><div class="mo" id="mo"></div><p class="note">Click to play. Nothing overshoots, pulses or loops for decoration, and whatever moves by itself can be paused. Scrolling moves the scene, and the same scroll position always shows the same picture. With reduced motion, resting pictures dissolve into each other.</p></div></section>
+  <section class="sec"><h2>Product</h2><div><div class="stage" id="prod"></div><p class="note">These are the live components of the site. The films use the same files (studio/tools/ui_sync.py copies them), so a change here changes both.</p></div></section>
+  <section class="sec"><h2>Pictures</h2><div><table>
+    <tr><td>Light</td><td>Soft north light from the upper left, about 5600 K. One shadow, soft at its end. No second light, no rim light.</td></tr>
+    <tr><td>Ground</td><td>Day #F1F3F2 or deep green #0B241B, plain. No table props, no plants, no hands without a job.</td></tr>
+    <tr><td>Garments</td><td>Knitwear with visible stitches, real weight and folds. Oatmeal is the lead; sage has the stain; navy, rust, stripe, charcoal, blue and forest are the crowd.</td></tr>
+    <tr><td>Camera</td><td>From above, or at counter height. 50 to 85 mm. It glides or rests.</td></tr>
+    <tr><td>Truth</td><td>Nothing on a screen that the product cannot do. Numbers carry their source.</td></tr>
+  </table></div></section>
+</main>
+<script type="module">
+import { icon } from './assets/js/icons.js';
+import { stitch } from './assets/js/stitch.js';
+import { $, $$, settle, glide } from './assets/js/motion.js';
+import { counterApp, run } from './assets/product/app.js';
+import { customerPhone, retailerWindow } from './assets/product/views.js';
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + .05) / (y + .05)).toFixed(1); };
+rules.innerHTML = [['Show the thing', 'A crafted object explains each section. If a picture does not explain, it goes.'], ['Two signals', 'Green means good to go. Red means look here. Nothing else has a colour.'], ['Say it once', 'One headline, one sentence, one number. No labels above headlines, no filler.'], ['Move with a reason', 'Only what really becomes something else may turn into it. Everything else rests.'], ['One main action', 'Book a discovery call. It is always the darkest thing on the page.'], ['Fast is part of the look', 'One font, no libraries, no trackers. Pictures arrive before you do.']].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+pal.innerHTML = [['w6', 'Day', '#F1F3F2', '#0F1A15', 'The ground of almost everything'], ['w6', 'Forest', '#10382B', '#FFFFFF', 'The brand, and the one main button'], ['', 'Deep', '#0B241B', '#F3F6F4', 'The problem, before the light goes on'], ['', 'Ink', '#0F1A15', '#FFFFFF', 'Text'], ['', 'Ink, quiet', '#55605B', '#FFFFFF', 'Second text on day and white'], ['', 'Ink, faint', '#616B66', '#FFFFFF', 'Small print and steps that wait'], ['', 'Pass', '#12805C', '#FFFFFF', 'Grade A, checked, agreed'], ['', 'Pass, tint', '#DFF1E8', '#0C6447', 'Behind small green words'], ['', 'Thread', '#D4401F', '#FFFFFF', 'Look here, not A'], ['', 'Thread, tint', '#FBE6DF', '#B23113', 'Behind small red words']].map(([w, n, h, f, u]) => `<div class="sw ${w}" style="background:${h};color:${f}${h === '#F1F3F2' ? ';box-shadow:inset 0 0 0 1px var(--line)' : ''}"><b>${n}</b><span>${h}<br>${u}<br>Contrast ${ratio(h, f)}</span></div>`).join('');
+ic.innerHTML = Object.entries(icon).map(([k, f]) => `<div>${f()}<span>${k}</span></div>`).join('');
+const I = 'assets/product/img/';
+looks.innerHTML = [['#fff', '34%,42%', 92], ['#fff', '46%,20%', 120], ['var(--thread)', '20%,56%', 74]].map(([c, p, s]) => { const [x, y] = p.split(','); return `<div class="lkx sq2"><img src="${I}oat.webp" alt=""><div class="look" style="left:${x};top:${y};width:${s}px;height:${s}px;--lc:${c}"></div></div>`; }).join('');
+const M = [['Settle', '340 ms, a panel, a card, a word', settle, 340], ['Settle, long', '560 ms, one thing becomes another', settle, 560], ['Glide', '900 ms and more, the camera and the look frame', glide, 900]];
+mo.innerHTML = M.map(([n, d]) => `<button type="button"><span><b>${n}</b><small>${d}</small></span><span class="tr"><i></i></span></button>`).join('');
+$$('.mo button').forEach((b, i) => { let on = 0; b.addEventListener('click', () => { const t0 = performance.now(), [, , f, d] = M[i], e = $('i', b), w = $('.tr', b).clientWidth - 44, from = on; on = 1 - on; const go = n => { const k = f(Math.min(1, (n - t0) / d)); e.style.transform = `translateX(${(from + (on - from) * k) * w}px)`; if (n - t0 < d) requestAnimationFrame(go); }; requestAnimationFrame(go); }); });
+for (const b of $$('.btn')) { stitch(b); b.addEventListener('click', e => e.preventDefault()); }
+const photo = Object.fromEntries(['stain', 'sage', 'navy', 'rust'].map(k => [k, `${I}${k}.webp`])); photo.front = photo.back = I + 'oat.webp';
+await document.fonts.load('600 40px "Instrument Sans"'); await document.fonts.ready;
+const z = (a, v) => { a.el.style.setProperty('--z', v); a.pan?.measure(); return a; }, small = innerWidth < 820 ? .7 : 1;
+z(counterApp(prod, { photo }), .56 * small).draw(run(4.6)); z(counterApp(prod, { photo }), .56 * small).draw(run(99, { grade: 'A' }));
+for (const v of ['start', 'code', 'refund']) z(customerPhone(prod, { photo }), .62).draw({ a: v });
+z(retailerWindow(prod, { photo }), .74 * small).draw({});
+</script>
+</body>
+</html>

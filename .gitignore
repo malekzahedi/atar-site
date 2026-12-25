@@ -3,3 +3,9 @@ agents.md
 VISUALS.md
 visuals.md
 debug.html
+
+__pycache__/
+.DS_Store
+
+# internal brief, stays on our side
+redesign.md

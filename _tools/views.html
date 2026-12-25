@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../assets/css/ds.css"><link rel="stylesheet" href="../assets/product/product.css"><style>body{display:flex;flex-wrap:wrap;gap:22px;padding:18px}</style><body>
+<script type="module">
+import { customerPhone, retailerWindow } from '../assets/product/views.js'; import { counterApp, run } from '../assets/product/app.js';
+const I='../assets/product/img/',photo={front:I+'oat.webp',back:I+'back.webp',label:I+'label.webp',cuffs:I+'cuff.webp',seams:I+'seam.webp',stain:I+'stain.webp',sage:I+'sage.webp',navy:I+'navy.webp',rust:I+'rust.webp'};
+await document.fonts.load('600 40px "Instrument Sans"');await document.fonts.ready;const z=(a,v)=>{a.el.style.setProperty('--z',v);return a};
+for(const v of ['start','code','agree','refund'])z(customerPhone(document.body,{photo}),.62).draw({a:v});
+for(const t of [3.7,11.8]){const a=z(counterApp(document.body,{photo,form:'pho'}),.62);a.pan.measure();a.draw(run(t));}
+z(retailerWindow(document.body,{photo}),.66).draw({});z(retailerWindow(document.body,{photo}),.66).draw({rec:1});
+</script>

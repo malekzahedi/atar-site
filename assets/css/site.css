@@ -17,6 +17,8 @@ section,header.hero{position:relative}
 .nav .go a[aria-current]::after{clip-path:inset(0)}
 @media (hover:hover){.nav .go a:hover::after{clip-path:inset(0)}}
 .nav.up .plate{opacity:1;transform:none}
+/* while a product is being shown the plate makes room for it, and comes back with the first move upwards (js/site.js) */
+.nav{transition:translate var(--t-panel) var(--settle)}.nav.rest:not(.open,:focus-within){translate:0 -100px;transition:translate 220ms var(--ease)}@media (prefers-reduced-motion:reduce){.nav,.nav.rest:not(.open,:focus-within){transition:none}}
 .nav.up .brand{transform:translateX(var(--bx,0))}.nav.up .go{transform:translateX(var(--gx,0))}.nav.up :is(.btn,.more){transform:translateX(var(--cx,0))}.nav .more,br.m{display:none}
 
 /* ---- hero: the page is the inspection table ---- */
@@ -68,6 +70,7 @@ section,header.hero{position:relative}
 .s1 .shell{display:grid;grid-template-columns:1fr min(44vw,680px);align-items:center;gap:40px}.s1 .viz{aspect-ratio:1}
 .s2 .shell{display:grid;grid-template:auto auto 1fr/repeat(12,1fr);column-gap:24px}.s2 .tx{display:contents}.s2 .big{grid-column:1/-1}.s2 :is(.what,.src){grid-column:1/6}.s2 .src{grid-row:3}.s2 .viz{grid-area:2/7/4/13;aspect-ratio:1500/1180;margin-top:clamp(20px,2.6vw,38px)}
 .s3 .viz{height:clamp(130px,17vw,290px);margin-top:clamp(28px,3.4vw,56px)}
+@media (min-width:1000px){.mkt .s1{padding-top:9vh}.s3 .tx{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr;column-gap:24px}.s3 .big{grid-area:1/1/3/7}.s3 :is(.what,.src){grid-column:7/13}.s3 .what{margin-top:-.2em}.s3 .viz{margin-top:clamp(48px,5.4vw,96px)}}
 
 /* ---- the solution: the look frame finds the garment, opens, and daylight comes in ---- */
 .sol .h2{max-width:18em;font-size:clamp(2rem,4.3vw,4.5rem);line-height:1.03}
@@ -77,6 +80,10 @@ section,header.hero{position:relative}
 .js .sol.on .head{position:absolute;z-index:3;left:var(--edge);top:max(13vh,100px);width:auto;margin:0;padding:0;opacity:0}
 .js .sol.on .ring{display:block;position:absolute;left:0;top:0;box-shadow:0 0 0 3px #fff;pointer-events:none}
 .js .sol.on .says li{width:min(30vw,430px)}
+/* what Atar does is the answer the page was waiting for: the first and the last words are as large as the thing beside them */
+@media (min-width:1100px) and (min-height:700px){.sol .says .h3{font-size:clamp(2.5rem,3.33vw,3.5rem);line-height:1;letter-spacing:-.043em;text-wrap:balance}.sol .says li:is(:first-child,:last-child) .h3{font-size:clamp(3.75rem,5vw,5.25rem);line-height:.96;letter-spacing:-.047em}.sol .says p{margin-top:18px}}
+@media (max-width:560px) and (min-height:700px){.sol .says li:is(:first-child,:last-child) .h3{font-size:2.375rem;line-height:1;letter-spacing:-.045em}}
+@media (min-width:561px) and (max-width:1099px) and (min-height:700px){.sol .says .h3{font-size:2.25rem}.sol .says li:is(:first-child,:last-child) .h3{font-size:3.25rem;line-height:1;letter-spacing:-.045em}}
 .sol .over{position:absolute;z-index:2;left:0;top:0;pointer-events:none}
 .sol .lk{position:absolute;left:0;top:0;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(15,26,21,.3),0 12px 34px -8px rgba(15,26,21,.42)}
 .sol .ok{position:absolute;left:0;top:0;display:flex;align-items:center;height:44px;padding:0 16px 0 44px;border-radius:15px;background:#fff;font-weight:600;font-size:1.0625rem;letter-spacing:-.018em;white-space:nowrap;box-shadow:0 1px 1px rgba(15,26,21,.06),0 14px 28px -12px rgba(15,26,21,.34)}
@@ -86,19 +93,21 @@ section,header.hero{position:relative}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(16px,1.7vw,28px);margin-top:clamp(40px,6vh,76px)}.pair img{width:100%;height:clamp(320px,min(43vw,68vh),770px);object-fit:cover;border-radius:40px}
 .pair picture{position:relative;display:block}.pair .soon{position:absolute;left:clamp(16px,1.6vw,24px);bottom:clamp(16px,1.6vw,24px);font-size:clamp(1rem,1.1vw,1.125rem);box-shadow:0 1px 2px rgba(15,26,21,.12),0 10px 24px -10px rgba(15,26,21,.34)}
 @supports (corner-shape:squircle){.pair img{border-radius:66px}}.pair .h3{margin-top:26px}.pair p{margin-top:10px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);max-width:24em;text-wrap:pretty}
-.gain{--air:18vh;padding-bottom:6vh}.gains,.g1,.g2{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}.gains{row-gap:clamp(110px,19vh,210px);margin-top:clamp(56px,8vh,100px)}
-.gains article{position:relative}.gains .tx p{margin-top:12px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);text-wrap:pretty}.gains .tx .small{font-size:0.9375rem;margin-top:14px}
+/* the counter exists today and gets the wide picture, the station is still being built */
+@media (min-width:1000px){.pair{grid-template-columns:repeat(12,1fr);column-gap:24px}.pair li:first-child{grid-column:1/8}.pair li:last-child{grid-column:8/13}.pair img{height:clamp(380px,min(36vw,62vh),680px)}.pair li:first-child img{object-position:50% 58%}.pair .h3{margin-top:22px}}
+.gain{--air:16vh;padding-bottom:4vh}.gains,.g1,.g2{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}.gains{row-gap:clamp(88px,13vh,150px);margin-top:clamp(48px,7vh,88px)}
+.gains article{position:relative}.gains .tx p{margin-top:12px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);text-wrap:pretty}.gains .tx .small{font-size:1.0625rem;line-height:1.45;letter-spacing:-.01em;margin-top:14px}
 .gains .h3{font-size:clamp(1.75rem,2.7vw,2.75rem);line-height:1.06;letter-spacing:-.036em}
 .gains img{width:100%;height:auto}
 /* first the customers, then the saving: each has the whole width to itself */
 .g1,.g2{grid-column:1/-1;align-items:center}:is(.g1,.g2) .h3{font-size:clamp(2.125rem,4vw,4.125rem);line-height:.99;letter-spacing:-.042em;text-wrap:balance}:is(.g1,.g2) .tx>.h3+p{margin-top:20px;max-width:25em}.g2 .tx{grid-column:1/7}.g1 .obj{grid-column:1/9;margin-left:-4%}.g1 .tx{grid-column:9/13}.g3{grid-column:1/5}.g3 .tx{margin-top:26px}.g4{grid-column:5/13}
-.g4 .tx{max-width:27em;margin-bottom:38px;margin-left:clamp(0px,4vw,64px)}
+.g4 .tx{max-width:27em;margin-bottom:30px}
 .five{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0 -4px}@media (max-width:560px){.five{max-width:320px}}
 .five button{height:44px;padding:0 17px;border:0;border-radius:14px;background:rgba(15,26,21,.06);font-weight:600;font-size:1.0312rem;letter-spacing:-.016em;cursor:pointer;transition:background-color var(--t-micro) var(--ease),color var(--t-micro) var(--ease)}
 .five button[aria-pressed=true]{background:var(--forest);color:#fff}
 /* with room beside the phone the four promises are large words, and a thread is sewn down along them, as in How it works */
 @media (min-width:821px){.five{display:block;margin:clamp(30px,5vh,52px) 0 0;padding-left:26px}.five li{position:relative}.five li::before,.five li::after{content:"";position:absolute;left:-26px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,rgba(15,26,21,.17) 0 7px,transparent 7px 11px)}.five li::after{background:repeating-linear-gradient(180deg,var(--thread) 0 7px,transparent 7px 11px);clip-path:inset(0 0 calc(100% - 100%*var(--p,0)) 0)}
-  .five button,.five button[aria-pressed=true]{height:auto;padding:.2em .3em .24em 0;border-radius:8px;background:none;color:#6B756F;font-size:clamp(1.5rem,2.3vw,2.375rem);line-height:1.2;letter-spacing:-.034em;transition:color var(--t-panel) var(--ease)}.five button[aria-pressed=true]{color:var(--ink)}
+  .five button,.five button[aria-pressed=true]{height:auto;padding:.2em .3em .24em 0;border-radius:8px;background:none;color:var(--ink-3);font-size:clamp(1.5rem,2.3vw,2.375rem);line-height:1.2;letter-spacing:-.034em;transition:color var(--t-panel) var(--ease)}.five button[aria-pressed=true]{color:var(--ink)}
   .g2 .small{margin-top:clamp(22px,3vh,32px)!important}}
 @media (hover:hover) and (min-width:821px){.five button:hover{color:var(--ink)}}
 /* what the scripts put here has its place from the start, so nothing on the page ever moves */
@@ -117,14 +126,16 @@ section,header.hero{position:relative}
 .three li>p{margin-top:10px;font-size:var(--fs-lede);line-height:1.42;color:var(--ink-2);max-width:22em;text-wrap:pretty}
 .keep{margin-top:clamp(54px,9vh,110px);font-weight:600;font-size:var(--fs-h3);letter-spacing:-.026em;line-height:1.2}
 /* ---- team ---- */
-.team{--air:14vh;padding-bottom:14vh}.team .h2{max-width:15em}.team .folk{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(48px,9vh,104px)}
+.team{--air:14vh;padding-bottom:8vh}.team .h2{max-width:15em}.team .folk{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(48px,9vh,104px)}
 .team .two{grid-column:1/6;display:grid;gap:clamp(22px,3.2vh,34px);align-content:start}.team .two li{display:flex;align-items:center;gap:clamp(18px,1.9vw,30px)}
 .team .two img{flex:none;width:clamp(104px,9.6vw,146px);height:auto;border-radius:22px;background:var(--shade)}@supports (corner-shape:squircle){.team .two img{border-radius:38px;corner-shape:squircle}}
 .team .two p{color:var(--ink-2);margin:3px 0 0}.team .two .link{display:inline-block;padding:8px 0}
 .track{grid-column:6/13}.track dl{display:flex;flex-wrap:wrap;gap:34px clamp(40px,5vw,84px);margin-top:clamp(26px,4vh,44px)}.track dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.track dd{font-weight:600;font-size:clamp(3.75rem,7.6vw,7.75rem);line-height:.84;letter-spacing:-.038em;margin-left:-.035em}.track dl>div:first-child dd{margin-left:-.075em}.track dt{margin-top:18px;color:var(--ink-2);max-width:15em;text-wrap:balance}
 
 /* ---- questions, closing, footer ---- */
-.ask{--air:12vh;padding-bottom:18vh}.qs{margin:clamp(30px,5vh,56px) 0 34px;max-width:980px}
+.ask{--air:10vh;padding-bottom:14vh}.qs{margin:clamp(30px,5vh,56px) 0 34px;max-width:980px}
+/* from here to the end of the page everything hangs on one line: the track record, the questions, the button, the links */
+@media (min-width:1000px){.ask .shell,.end .tx,.foot .shell{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}.ask .h2{grid-column:1/6;font-size:clamp(2.75rem,3.9vw,4.125rem)}.ask .qs{grid-column:6/13;margin:0;max-width:none}.ask .qs summary{min-height:80px;font-size:clamp(1.25rem,1.53vw,1.5rem)}.ask .qs details:first-child{border-top:0}.ask .qs details:first-child summary{min-height:0;padding:clamp(6px,.6vw,12px) 0 26px}.ask .shell>p{grid-column:6/13;margin-top:32px}}
 /* a question that opens */
 details{border-top:1px solid var(--line);scroll-margin-top:112px}details:last-child{border-bottom:1px solid var(--line)}
 summary{display:flex;align-items:center;gap:24px;min-height:74px;padding:14px 0;font-weight:600;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.25;letter-spacing:-.022em;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}summary::-webkit-details-marker{display:none}
@@ -132,11 +143,16 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
 .answer{padding:0 56px 26px 0;font-size:clamp(1.125rem,.78rem + .38vw,1.3125rem);line-height:1.5;color:var(--ink-2);max-width:42em;text-wrap:pretty}
 @supports (interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;opacity:0;overflow:clip;transition:height var(--t-panel) var(--settle),opacity var(--t-micro) var(--ease),content-visibility var(--t-panel) allow-discrete}details[open]::details-content{height:auto;opacity:1}}
 @media (prefers-reduced-motion:reduce){details::details-content,summary .v{transition:none}}
-.end{background:var(--forest);overflow:clip;padding:18vh 0 16vh}.end .shell{position:relative}.end .tx{position:relative;z-index:2;max-width:min(860px,64vw)}.end .h1{font-size:clamp(2.5rem,5.2vw,5.5rem)}.end .lede{margin-top:26px;max-width:30em}.end .act{margin-top:34px}.end .want{margin-top:18px;max-width:30em;font-weight:500;font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.45;color:var(--chalk);text-wrap:pretty}
-.gar img{width:100%;height:auto}.end .gar{position:absolute;z-index:1;right:-9vw;top:50%;width:min(56vw,900px);transform:translateY(-50%)}
-.foot{padding:72px 0 34px;background:var(--deep)}.foot .brand{font-size:2rem}.foot .brand svg{height:34px}.foot .cols{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:clamp(40px,8vw,130px);margin-top:54px}.foot h2{font-weight:400;font-size:0.9375rem;color:var(--ink-2);margin-bottom:12px}.foot .cols a{display:inline-block;padding:6px 0;font-weight:600;font-size:1.0625rem;letter-spacing:-.016em;text-decoration:none;white-space:nowrap}
+.end{background:var(--forest);padding:clamp(96px,15vh,170px) 0 clamp(72px,12vh,130px)}.end .h1{font-size:clamp(2.625rem,min(7.9vw,15.5vh),9rem);line-height:.94;letter-spacing:-.05em;text-wrap:balance}.end .lede{margin-top:clamp(28px,5.6vh,64px);max-width:27em;color:var(--chalk)}.end .act{margin-top:34px;align-items:center;gap:8px 26px}.end .act .btn:first-child{--h:60px;font-size:1.1875rem}.end .act .link{padding:14px 0;font-weight:600;letter-spacing:-.014em}.end .want{margin-top:16px;max-width:30em;font-weight:500;font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.45;color:var(--chalk-2);text-wrap:pretty}
+@media (min-width:1000px){.end .h1{grid-column:1/-1}.end .lede,.end .want{grid-column:1/6}.end .act{grid-area:2/6/4/13;margin-top:clamp(28px,5.6vh,64px)}}
+/* the last seam: it is sewn while the end of the page comes up */
+.foot{padding:0 0 34px;background:var(--forest)}.foot .shell{position:relative;padding-top:clamp(40px,6vh,64px)}.foot .shell::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--stitch) 0 9px,transparent 9px 15px)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.foot .shell::before{animation:sew linear both;animation-timeline:view();animation-range:entry 0% entry 320px}}}@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+main:not(:has(.end))+.foot .shell::before{content:none}
+@media (min-width:1000px){.foot .brand{grid-column:1/6}.foot .cols{grid-column:6/13;margin-top:0!important}.foot .legal{grid-column:1/-1}}
+.foot .brand{font-size:2rem}.foot .brand svg{height:34px}.foot .cols{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:clamp(40px,8vw,130px);margin-top:54px}.foot h2{font-weight:400;font-size:0.9375rem;color:var(--ink-2);margin-bottom:12px}.foot .cols a{display:inline-block;padding:6px 0;font-weight:600;font-size:1.0625rem;letter-spacing:-.016em;text-decoration:none;white-space:nowrap}
 @media (hover:hover){.foot .cols a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.5px}}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:80px;padding-top:22px;border-top:1px solid var(--line);font-size:0.9375rem;color:var(--ink-2)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:clamp(48px,8vh,80px);padding-top:22px;border-top:1px solid var(--line);font-size:0.9375rem;color:var(--ink-2)}
 
 /* ---- phone ---- */
 @media (max-width:820px){
@@ -144,13 +160,18 @@ summary svg{flex:none;width:24px;height:24px;margin-left:auto;fill:none;stroke:c
   .nav{height:72px;gap:14px}.nav .plate{top:8px;height:58px}.nav .btn{font-size:0.9375rem;padding:0 15px}.nav .brand{padding:9px 0}
   .hero{padding:78px var(--gut) 26px;min-height:0}.table{transform:none}.hero .say{margin-top:0}.table figcaption{max-width:calc(100vw - 2*var(--gut) - 96px)}
   .s1 .shell{grid-template-columns:1fr}.stat{padding-top:14vh}.s2 .shell,.s2 .tx{display:block}.s2 .viz{margin:34px -6px 0}
-  .g2 .hand{height:min(719px,206.76cqw);margin-top:36px}.gains,.g1,.g2{display:block}.g1 .obj{margin-left:0}.g1 .tx{margin-top:22px}.gains article+article{margin-top:90px}.pair{grid-template-columns:1fr;gap:72px}.pair img{height:auto;aspect-ratio:1/.92;border-radius:28px}.g4 .tx{margin-left:0}
+  .g2 .hand{height:min(719px,206.76cqw);margin-top:36px}.gains,.g1,.g2{display:block}.g1 .obj{margin-left:0}.g1 .tx{margin-top:22px}.gains article+article{margin-top:72px}.gains .tx .small{font-size:1rem}.pair{grid-template-columns:1fr;gap:52px}.pair img{height:auto;border-radius:24px}.pair .h3{margin-top:20px}
   .three{grid-template-columns:1fr;gap:64px}
   .team .folk{display:block}.track{margin-top:56px}.track dl{gap:34px 44px}
-  .end .tx{max-width:none}.end .gar{position:relative;right:auto;top:auto;transform:none;width:calc(100% + 2*var(--gut));max-width:none;margin:10px calc(-1*var(--gut)) -20px}
+  .end{padding:88px 0 64px}.team{padding-bottom:20px}.ask{padding-bottom:88px}
   .foot .cols{grid-template-columns:auto 1fr;gap:36px clamp(18px,8vw,72px)}.foot .cols a{font-size:1rem}.js .on .says li,.js .prob.on .says li,.js .sol.on .says li{width:auto;right:var(--gut)}
   .js .prob.on{--len:5.2}.js .sol.on{--len:6}.js .sol.on .land{top:66vh}
 }
+
+/* one column: the words stand beside the pile, where the picture leaves room for them */
+@media (min-width:350px) and (max-width:820px){.gains .g3{display:grid;grid-template-columns:42% 58%}.g3 .obj{grid-area:1/1/2/3}.g3 .tx{grid-area:1/2;position:relative;margin-top:clamp(84px,29vw,190px)}.g3 .h3{font-size:clamp(1.875rem,5.4vw,2.75rem)}}
+@media (min-width:561px) and (max-width:820px){.g3 .obj img{width:auto;height:min(76vh,860px)}}
+@media (max-width:560px){.mkt{padding-bottom:4vh}.s3 .viz{height:76px;margin-top:22px}.end .act{flex-direction:column;align-items:stretch}.end .act .link{align-self:center}}
 
 /* upright: what it is and what to do come first, the sweater takes the rest of the first screen */
 @media (max-width:820px) and (min-height:481px){

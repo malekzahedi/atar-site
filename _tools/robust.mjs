@@ -535,6 +535,36 @@ async function wide(p) {
   return size + ', ' + seen.join(' → ');
 }
 
+// While a product is being shown the header makes room for it. It is back with the first move upwards, after a jump, and for the keyboard.
+async function headerRests(p) {
+  await navigate(p);
+  const away = () => read(p, () => document.querySelector('.nav .plate').getBoundingClientRect().bottom <= 0);
+  const back = async () => !await away();
+  const move = async (by, times) => {
+    for (let i = 0; i < times; i++) {
+      await p.ev(`scrollBy({top: ${by}, behavior: 'instant'})`);
+      await sleep(40);
+    }
+  };
+  await scrollTo(p, '#benefits');
+  await sleep(500);
+  assert(await back(), 'header missing right after a jump');
+  await move(60, 14);
+  await until('header leaves while scrolling down', away);
+  await move(-20, 2);
+  await until('header back with the first move upwards', back);
+  await move(60, 6);
+  await until('header leaves again', away);
+  await p.ev("document.querySelector('.nav .btn').focus({preventScroll: true})");
+  await until('header back for the keyboard', back);
+  await p.ev('document.activeElement.blur()');
+  await scrollTo(p, '#team');
+  await until('header back outside the scenes', back);
+  await p.ev("document.querySelector('#talk [data-open]').scrollIntoView({block: 'center', behavior: 'instant'})");
+  await until('header leaves the closing button alone', away);
+  return 'leaves and comes back as described';
+}
+
 async function deepLink(p, path) {
   await navigate(p, path);
   await sleep(2000);
@@ -598,6 +628,7 @@ const checks = [
   ['hero-autoplay-refused', [spec('', heroAutoplayRefused)]],
   ['calm-switch', ['hero', 'how', 'gain'].map(name => spec(name === 'gain' ? 'benefits' : name, p => calmSwitch(p, name)))],
   ['wide', [spec('', wide, { w: 3840, h: 1080 })]],
+  ['header-rests', [spec('phone', headerRests, PHONE), spec('laptop', headerRests)]],
   ['deep links', ['index.html#team', 'index.html#solution', 'index.html#benefits', 'index.html#how-it-works',
     'faq.html#returns-portal'].map(path => spec(path, p => deepLink(p, path)))],
   ['console', ['index.html', 'faq.html', '404.html'].flatMap(path => [

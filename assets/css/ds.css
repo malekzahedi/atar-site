@@ -3,7 +3,7 @@
 @font-face{font-family:"Atar Fallback";src:local("Arial"),local("Helvetica Neue"),local("Roboto");size-adjust:101.4%;ascent-override:95.7%;descent-override:24.7%;line-gap-override:0%}
 :root{
   /* ground and ink */
-  --day:#F1F3F2;--white:#FFFFFF;--shade:#E6EAE8;--line:#D8DEDB;--ink:#0F1A15;--ink-2:#55605B;--ink-3:#616B66;
+  --day:#F1F3F2;--white:#FFFFFF;--shade:#E6EAE8;--line:#D8DEDB;--ink:#0F1A15;--ink-2:#4A5650;--ink-3:#616B66;
   /* brand */
   --forest:#10382B;--forest-2:#1A4C3B;--deep:#0B241B;--deep-2:#123327;--chalk:#F3F6F4;--chalk-2:#A9BAB2;--chalk-line:rgba(243,246,244,.16);
   /* two signals: good to go, look here */

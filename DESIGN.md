@@ -18,11 +18,12 @@ One crafted object carries each section. No section repeats the picture of anoth
 | Conflict | two speech bubbles, each with its own icon and name, “Your customer” and “Your warehouse” | `index.html`, `scenes/problem.js` |
 | Market | a knitted square of 100 stitches, a paper calendar crossed out in red yarn, a scarf | `scenes/market.js` |
 | Solution | one garment in one take: handed over, inspected, agreed, shipped together | `scenes/solution.js` |
-| Staffed or self-service | two quiet pictures: the parcel shop’s counter with our tool, and the station (concept, marked “In development”) | HTML and CSS only |
+| Staffed or self-service | two pictures with two weights: the parcel shop’s counter, which can start now, takes seven columns, the station (concept, marked “In development”) five | HTML and CSS only |
 | Benefits | customer satisfaction with the customer's phone takes the first full row, the saving with the coin the second. Then come the two piles (48 A, 2 Not A) and the retailer's window | `scenes/gain.js` |
 | How it works | the counter app, playing by itself; a thread is sewn down the list of steps. Phones show the bare screens at nearly real size (`form: 'mini'`) | `scenes/how.js`, `player.js` |
 | Integration | three tags on one red thread | `scenes/join.js` |
 | Team | small portraits, with “The founders’ track record at Ganje.net” above the figures | `index.html`, `site.css` |
+| Questions, closing, footer | words only. The invitation is the last picture of the page, as large as the window allows; under it a red seam is sewn while the footer comes up | `site.css` |
 
 The customer's phone says “This is how you handed it in.” A tick marks the line “The shop has the same record”.
 
@@ -40,10 +41,11 @@ The customer's phone says “This is how you handed it in.” A tick marks the l
 All of them are in `assets/css/ds.css`. Only drawn things (the parcel label, the thread, a stitch) carry colours of their own, next to the code that draws them.
 
 - Ground: day `#F1F3F2`, white, line `#D8DEDB`. Dark ground: deep `#0B241B`, chalk `#F3F6F4` for text.
-- Ink `#0F1A15`, quiet ink `#55605B`, faint ink `#616B66` (still 4.9 : 1 on day). Brand and main button: forest `#10382B`.
+- Ink `#0F1A15`, quiet ink `#4A5650` (6.9 : 1), faint ink `#616B66` (still 4.9 : 1 on day). Brand and main button: forest `#10382B`.
 - Type: Instrument Sans, one variable file of 30 KB. Weight 600 for headlines, 400 for text. The narrow width only for what is printed on a tag: codes, sizes, grades.
   Text 17 px, up to 20 px in very wide windows, small print 15 px, never smaller. All sizes are in `rem`, so the page follows a visitor's own text size.
-- One measure: every section starts at the same edge (`--edge`), nothing is laid out wider than 1800 px, however big the screen.
+- One measure: every section starts at the same edge (`--edge`), nothing is laid out wider than 1800 px, however big the screen. Twelve columns, 24 px apart. From Team to the end everything hangs on the line where column 6 begins: the track record, the questions, the closing button, the links.
+- Type changes its size with its job: in the Solution the first and the last statement are as large as the garment’s headline deserves (5 vw), the two in between smaller, because the evidence photos stand above them.
 - Large letters and numbers stand close, but never touch (`letter-spacing` −.038 em for the headline, −.02 to −.036 em for numbers). Check new ones enlarged.
 - Corners: concentric. The inner radius is the outer radius minus the gap. Browsers that can draw continuous corners do.
 - Grades are **A** and **Not A**.
@@ -60,11 +62,12 @@ All of them are in `assets/css/ds.css`. Only drawn things (the parcel label, the
 - The words stay readable if a script or picture fails. `plain()` in `motion.js` restores plain text where a scene needs it, and the `run` guard keeps one scene's error from stopping the others. Problem, Solution and How it works have 10 seconds to get ready.
 - Very low windows (a page zoomed to 400 %) and very large text: no pinned scene, the same words stand one below the other.
 - Whatever moves by itself has a pause button or stops after one round.
+- The navigation makes room while a product is being shown (Benefits, How it works): it leaves after 32 px of scrolling down and is back after 14 px upwards, after every jump and for the keyboard. At the closing it leaves the large button alone (`.nav.rest`).
 
 ## Phones and tablets
 
 - The first screen says everything at once: headline in one line, the explanation, both buttons, then the sweater. While that main button is visible, the one in the navigation waits (`.nav.calm`), so there is one main action at a time.
-- Phones get their own arrangement, not a smaller one: the caption stands above the product, the garment fills the room between navigation and words, small pictures are loaded.
+- Phones get their own arrangement, not a smaller one: the caption stands above the product, the garment fills the room between navigation and words, the words about the two piles stand beside the tall one, small pictures are loaded.
 - The navigation keeps the logo and the main button. The plate grows to show the menu links. The links stand open in the header after 4 seconds if the menu script is still missing, and at once with scripting off.
 - The counter app has three forms (`assets/product/app.js`): `tab` for a real tablet (also the films), `mid` with larger text for the window on this page, `pho` for a telephone.
 - Every scene keeps its final height before it is loaded (the reserved heights in `site.css`), so nothing moves under a finger, and a link into the page lands where it should. Safari does not correct such jumps by itself.

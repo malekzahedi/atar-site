@@ -46,6 +46,14 @@ if (nav) {
   // on phones there is one main button at a time: the one in the first screen, and after it the one up here
   const main = $('.hero .btn'); if (main) new IntersectionObserver(([e]) => nav.classList.toggle('calm', e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(main); else nav.classList.remove('calm');
 
+  // while a product is being shown the plate leaves, and comes back with the first move upwards. At the end the large button takes over
+  const shows = new Set(); let last = scrollY, way = 0, down = false, closing = false;
+  const rest = () => nav.classList.toggle('rest', closing || (down && shows.size > 0));
+  const stage = new IntersectionObserver(es => { for (const e of es) shows[e.isIntersecting ? 'add' : 'delete'](e.target); if (!shows.size) { way = 0; down = false; } rest(); }, { rootMargin: '-15% 0px -35% 0px' });
+  for (const s of $$('#benefits,#how-it-works')) stage.observe(s);
+  const end = $('#talk [data-open]'); if (end) new IntersectionObserver(([e]) => { closing = e.isIntersecting; rest(); }, { threshold: .75 }).observe(end);
+  addEventListener('scroll', () => { const d = scrollY - last; last = scrollY; if (!d || !shows.size) return; if (Math.abs(d) > innerHeight * .7) { way = 0; down = false; } else { way = way * d < 0 ? d : way + d; if (way > 32) down = true; else if (way < -14) down = false; } rest(); }, { passive: true });   // a jump is no scrolling: after it the plate is there
+
   const links = $$('.go a', nav), part = { problem: 0, market: 0, 'the-solution': 1, handover: 1, benefits: 1, 'how-it-works': 1, integration: 1, team: 2 };
   const said = es => { for (const e of es) if (e.isIntersecting) links.forEach((a, j) => j === part[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
   let io; const watch = () => { io?.disconnect(); io = new IntersectionObserver(said, { rootMargin: `-${Math.round(innerHeight * .45)}px 0px -${Math.round(innerHeight * .54)}px 0px` }); for (const s of $$('main>[id]')) io.observe(s); };   // in pixels: percentages would count the width

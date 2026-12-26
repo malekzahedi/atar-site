@@ -3,7 +3,7 @@ html,body{overflow:visible!important;background:#fff;color:#000;font-size:11pt}
 .dark,.js .sol.on{background:none;color:#000;--ink-2:#333;--ink-3:#444;--line:#aaa;color-scheme:light}
 .shell{width:auto;margin:0}main>section,header.hero,.foot,.faqpage main{height:auto!important;min-height:0!important;padding:12pt 0!important;overflow:visible}
 .nav,.skip,canvas,video,dialog,.hold,[data-open=film],.how .pill,.how .stage,.viz,.three .obj,.g2 .hand,.g4 .desk,.sol .over,.sol .ring,.prob .fig,.prob .talk,.toc,summary svg,.btn svg.st{display:none!important}
-.hero,.hero .say,.how .shell,.s1 .shell,.s2 .shell,.s2 .tx,.gains,.g1,.g2,.three,.team .folk{display:block;max-width:none!important}.hero .mega{--fs-mega:32pt;margin:0}.hero .mega br{display:none}
+.hero,.hero .say,.how .shell,.s1 .shell,.s2 .shell,.s2 .tx,.gains,.g1,.g2,.g4,.three,.team .folk{display:block;max-width:none!important}.hero .mega{--fs-mega:32pt;margin:0}.hero .mega br{display:none}
 .table,.table img,.table figcaption,.team .track,.js .on>.pin,.js .sol.on .day,.js .sol.on .head,.js .prob.on .slip,.js .on .says,.js .on .says li{position:static;transform:none!important;opacity:1!important;visibility:visible!important;width:auto!important;height:auto;min-height:0;max-width:none;clip-path:none!important;overflow:visible}
 .table{display:block;aspect-ratio:auto;margin:8pt 0;max-width:45mm}.table img{max-width:100%;object-fit:contain}
 .js .prob.on .slip,.prob .slip,.sol .head,.js .sol.on .head,.js .on .says,.says{padding:0}.js .prob.on .paper,.prob .paper{display:block;width:auto;aspect-ratio:auto;padding:0;background:none;container-type:normal}.js .prob.on .paper>*{margin:0}.prob .post{display:none!important}

@@ -60,8 +60,11 @@ section,header.hero{position:relative}
 .prob .talk i{display:grid;place-items:center;width:clamp(48px,3.7vw,58px);aspect-ratio:1;border-radius:50%;background:#E6DAC3}.prob .talk .t2 i{background:var(--forest);color:#fff}.prob .talk svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.prob .talk b{display:block;font-weight:500;font-size:max(.9375rem,.76em);line-height:1.3;letter-spacing:-.008em;color:#55605B}
 .js .prob.on .talk{display:block}
 
-/* ---- the opportunity ---- */
+/* ---- section spacing and backgrounds ---- */
 .mkt,.ways,.gain,.how,.join,.team,.ask{padding-top:var(--air,16vh);scroll-margin-top:calc(38px - var(--air,16vh))}
+.ways,.how,.team{background:var(--white);border-block:1px solid var(--line)}
+
+/* ---- the opportunity ---- */
 .mkt{padding-bottom:9vh}.mkt .h2{max-width:13em}
 .stat{padding-top:18vh}.stat .big{font-weight:600;font-size:min(max(4.75rem,14.4vw),(100vw - 2*var(--gut))/4.98,15.2rem);line-height:.8;letter-spacing:-.036em;margin-left:-.04em;white-space:nowrap}
 .stat .what{margin-top:clamp(20px,2.6vw,38px);font-size:clamp(1.25rem,1.75vw,1.75rem);line-height:1.3;letter-spacing:-.022em;max-width:21em;text-wrap:pretty}
@@ -89,12 +92,15 @@ section,header.hero{position:relative}
 .sol .ok{position:absolute;left:0;top:0;display:flex;align-items:center;height:44px;padding:0 16px 0 44px;border-radius:15px;background:#fff;font-weight:600;font-size:1.0625rem;letter-spacing:-.018em;white-space:nowrap;box-shadow:0 1px 1px rgba(15,26,21,.06),0 14px 28px -12px rgba(15,26,21,.34)}
 .sol .ok svg{position:absolute;left:9px;top:9px;width:26px;height:26px;padding:5px;border-radius:50%;background:var(--pass);color:#fff}.sol .ok.who svg{padding:3px;background:none;color:var(--ink)}.sol .ok.who{padding-left:42px}
 
-/* ---- benefits: real things, laid out on the page, no boxes ---- */
+/* ---- products ---- */
+.ways{--air:clamp(48px,8vh,96px);padding-bottom:var(--air)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(16px,1.7vw,28px);margin-top:clamp(40px,6vh,76px)}.pair img{width:100%;height:clamp(320px,min(43vw,68vh),770px);object-fit:cover;border-radius:40px}
 .pair picture{position:relative;display:block}.pair .soon{position:absolute;left:clamp(16px,1.6vw,24px);bottom:clamp(16px,1.6vw,24px);font-size:clamp(1rem,1.1vw,1.125rem);box-shadow:0 1px 2px rgba(15,26,21,.12),0 10px 24px -10px rgba(15,26,21,.34)}
 @supports (corner-shape:squircle){.pair img{border-radius:66px}}.pair .h3{margin-top:26px}.pair p{margin-top:10px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);max-width:24em;text-wrap:pretty}
 /* the counter exists today and gets the wide picture, the station is still being built */
 @media (min-width:1000px){.pair{grid-template-columns:repeat(12,1fr);column-gap:24px}.pair li:first-child{grid-column:1/8}.pair li:last-child{grid-column:8/13}.pair img{height:clamp(380px,min(36vw,62vh),680px)}.pair li:first-child img{object-position:50% 58%}.pair .h3{margin-top:22px}}
+
+/* ---- benefits: real things, laid out on the page, no boxes ---- */
 .gain{--air:16vh;padding-bottom:4vh}.gains,.g1,.g2{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}.gains{row-gap:clamp(88px,13vh,150px);margin-top:clamp(48px,7vh,88px)}
 .gains article{position:relative}.gains .tx p{margin-top:12px;font-size:var(--fs-lede);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);text-wrap:pretty}.gains .tx .small{font-size:1.0625rem;line-height:1.45;letter-spacing:-.01em;margin-top:14px}
 .gains .h3{font-size:clamp(1.75rem,2.7vw,2.75rem);line-height:1.06;letter-spacing:-.036em}

@@ -26,6 +26,12 @@ const css = `
 @media (max-height:480px) and (min-width:600px){.dlg{width:min(720px,100vw - 24px)}.dlg .in{padding:26px 34px 30px}.dlg h2 br{display:none}.dlg .acts{grid-template-columns:1fr 1fr;margin-top:20px}}
 .dlg.film{width:min(1180px,100vw - 24px,(100dvh - 24px)*1.777);background:#06120D;aspect-ratio:16/9;overflow:hidden}.dlg.film video{display:block;width:100%;height:100%;object-fit:contain}.dlg.film.bad[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.dlg.film p{padding:8px 16px;color:#fff;text-align:center;text-wrap:balance}.dlg.film p a{color:inherit;text-underline-offset:.22em}.dlg.film .x{background:rgba(6,18,13,.55);color:#fff}
 @media (max-width:700px){.dlg.film{width:calc(100vw - 12px);border-radius:26px}}
+/* Keep the station captions clear of the close button on portrait screens. */
+@media (max-width:900px) and (orientation:portrait){
+  .dlg.film:not(.bad){overflow:visible}
+  .dlg.film video{border-radius:inherit;corner-shape:inherit}
+  .dlg.film:not(.bad) .x{top:-60px;right:6px}
+}
 `;
 let styled;
 const cache = {};

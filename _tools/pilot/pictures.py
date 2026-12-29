@@ -3,7 +3,7 @@
     <python with Pillow> _tools/pilot/pictures.py <studio/renders>"""
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 R = Path(sys.argv[1]); O = Path(__file__).resolve().parent; DEEP, DAY = (18, 51, 39), (241, 243, 242)
 def shadow(im, s=26, k=.5, dx=16, dy=22):
     pad = s * 3; c = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad)); a = Image.new('L', c.size); a.paste(im.getchannel('A'), (pad + dx, pad + dy)); a = a.filter(ImageFilter.GaussianBlur(s)).point(lambda v: int(v * k))
@@ -29,4 +29,7 @@ s = next(p for p in (R / 'plates/rail_return/h/0059.jpg', R / 'plates_new/rail_r
 c = Image.open(s).convert('RGB').crop((430, 84, 1510, 84 + round(1080 * H / W))); save(c.resize((W, H), Image.LANCZOS), 'atar-3.jpg')
 c = Image.open(R / 'ui/sage_stain.png').convert('RGB'); c = c.crop((60, 120, 1140, 960)); save(c.resize((900, 700), Image.LANCZOS), 'stain.jpg', 82)
 e = Image.open(R / 'site/knit/two-euro.png').convert('RGBA'); g = Image.new('RGBA', e.size, DAY + (255,)); g.alpha_composite(e); q = g.convert('L').point(lambda v: 255 * (v < 200)).filter(ImageFilter.MinFilter(9)).getbbox(); g = g.crop((q[0] - 16, q[1] - 16, q[2] + 40, q[3] + 40)); g.thumbnail((1200, 1200), Image.LANCZOS); save(g, 'two-euro.jpg', 78)
-e = Image.open(R / 'site/station/station.png').convert('RGBA'); g = Image.new('RGBA', e.size, DAY + (255,)); g.alpha_composite(e); g = g.crop((180, 60, 1600, 1960)); g.thumbnail((1000, 1000), Image.LANCZOS); save(g, 'station.jpg', 84)
+e = Image.open(R / 'site/station/bench-p.png').convert('RGBA')
+g = Image.new('RGBA', e.size, DAY + (255,))
+g.alpha_composite(e)
+save(ImageOps.fit(g.convert('RGB'), (747, 1000), Image.LANCZOS), 'station.jpg', 90)
